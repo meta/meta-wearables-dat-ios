@@ -1,0 +1,457 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+// swift-module-flags: -target arm64-apple-ios17.2 -enable-objc-interop -enable-library-evolution -language-mode 6 -Osize -module-name MWDATMockDeviceTestClient -package-name MetaWearablesDAT
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+import Foundation
+import MWDATCore
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_hasMissingDesignatedInitializers final public class MockDeviceTestClient : Swift::Sendable {
+  public init(port: Swift::UInt16)
+  public init()
+  public init(portFilePath: Swift::String)
+  final public var kit: MWDATMockDeviceTestClient::MockDeviceTestKit {
+    get
+  }
+  final public func healthCheck() async -> Swift::Bool
+  final public func waitForServer(timeout: Foundation::TimeInterval = 10) async -> Swift::Bool
+  @available(*, deprecated, message: "Use kit.pairGlasses(model:), which only pairs like MockDeviceKit.pairGlasses(model:), then powerOn() and don() on the glasses it returns")
+  @discardableResult
+  final public func pairDevice(deviceType: MWDATCore::DeviceType = .rayBanMeta) async -> Swift::String?
+  @available(*, deprecated, message: "Use kit.unpairDevice(_:)")
+  @discardableResult
+  final public func unpairDevice(deviceId: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use powerOn() on the glasses kit.pairGlasses(model:) returns")
+  @discardableResult
+  final public func powerOn(deviceId: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use powerOff() on the glasses kit.pairGlasses(model:) returns")
+  @discardableResult
+  final public func powerOff(deviceId: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use don() on the glasses kit.pairGlasses(model:) returns")
+  @discardableResult
+  final public func don(deviceId: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use doff() on the glasses kit.pairGlasses(model:) returns")
+  @discardableResult
+  final public func doff(deviceId: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use fold() on the glasses kit.pairGlasses(model:) returns")
+  @discardableResult
+  final public func fold(deviceId: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use unfold() on the glasses kit.pairGlasses(model:) returns")
+  @discardableResult
+  final public func unfold(deviceId: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.captouch.tap()")
+  @discardableResult
+  final public func captouchTap(deviceId: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.captouch.tapAndHold()")
+  @discardableResult
+  final public func captouchTapAndHold(deviceId: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.camera.setCameraFeed(resourceName:ext:)")
+  @discardableResult
+  final public func setCameraFeed(deviceId: Swift::String, resourceName: Swift::String, ext: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.camera.setCapturedImage(resourceName:ext:)")
+  @discardableResult
+  final public func setCapturedImage(deviceId: Swift::String, resourceName: Swift::String, ext: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.camera.setCameraFeed(cameraFacing:)")
+  @discardableResult
+  final public func setCameraFacing(deviceId: Swift::String, facing: MWDATMockDeviceTestClient::TestCameraFacing) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.cameraCapture.setCapturedPhoto(resourceName:ext:)")
+  @discardableResult
+  final public func setCapturedPhoto(deviceId: Swift::String, resourceName: Swift::String, ext: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.cameraCapture.simulateCaptureFailure()")
+  @discardableResult
+  final public func simulateCaptureFailure(deviceId: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.input.navUp(source:), navDown, navLeft, or navRight")
+  @discardableResult
+  final public func inputNav(deviceId: Swift::String, direction: MWDATMockDeviceTestClient::TestNavDirection, source: MWDATMockDeviceTestClient::TestInputSource = .captouch) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.input.select(source:)")
+  @discardableResult
+  final public func inputSelect(deviceId: Swift::String, source: MWDATMockDeviceTestClient::TestInputSource = .captouch) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.input.back(source:)")
+  @discardableResult
+  final public func inputBack(deviceId: Swift::String, source: MWDATMockDeviceTestClient::TestInputSource = .captouch) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.input.capture(pressType:)")
+  @discardableResult
+  final public func inputCapture(deviceId: Swift::String, pressType: MWDATMockDeviceTestClient::TestCapturePressType = .shortPress) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.input.button(type:)")
+  @discardableResult
+  final public func inputAction(deviceId: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.input.drag(action:x:y:dx:dy:)")
+  @discardableResult
+  final public func inputDrag(deviceId: Swift::String, action: MWDATMockDeviceTestClient::TestDragAction, x: Swift::Float, y: Swift::Float, dx: Swift::Float, dy: Swift::Float) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.motion.setMotionFeed(resourceName:ext:)")
+  @discardableResult
+  final public func setMotionFeed(deviceId: Swift::String, resourceName: Swift::String, ext: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.speech.simulateTranscription(text:isFinal:confidence:)")
+  @discardableResult
+  final public func simulateTranscription(deviceId: Swift::String, text: Swift::String, isFinal: Swift::Bool = true, confidence: Swift::Float = 0.95) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.speech.simulateError(errorCode:message:)")
+  @discardableResult
+  final public func simulateSpeechError(deviceId: Swift::String, errorCode: Swift::Int32, message: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.speech.simulateCompletion()")
+  @discardableResult
+  final public func simulateSpeechCompletion(deviceId: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.speech.setLocale(_:)")
+  @discardableResult
+  final public func setSpeechLocale(deviceId: Swift::String, locale: Swift::String) async -> Swift::Bool
+  @available(*, deprecated, message: "Use kit.permissions.set(_:_:)")
+  @discardableResult
+  final public func setPermission(_ permission: MWDATMockDeviceTestClient::TestPermission, status: MWDATMockDeviceTestClient::TestPermissionStatus) async -> Swift::Bool
+  @available(*, deprecated, message: "Use kit.permissions.setRequestResult(_:result:)")
+  @discardableResult
+  final public func setPermissionRequestResult(_ permission: MWDATMockDeviceTestClient::TestPermission, result: MWDATMockDeviceTestClient::TestPermissionStatus) async -> Swift::Bool
+  @available(*, deprecated, message: "Use glasses.services.voiceInvocation.simulateLaunchAppAction()")
+  @discardableResult
+  final public func sendLaunchAppAction(deviceId: Swift::String) async -> Swift::String?
+  @available(*, deprecated, message: "Use glasses.services.voiceInvocation.simulateIncompleteAction()")
+  @discardableResult
+  final public func sendIncompleteAction(deviceId: Swift::String) async -> Swift::String?
+  @available(*, deprecated, message: "Use kit.pairedDevices")
+  final public func getDeviceState() async -> [Swift::String : Any]?
+  @objc deinit
+}
+public enum MockDeviceTestClientError : Swift::Error, Swift::Equatable, Swift::Sendable, Swift::CustomStringConvertible {
+  case serverUnreachable(reason: Swift::String)
+  case requestRejected(statusCode: Swift::Int, message: Swift::String)
+  case unexpectedResponse(Swift::String)
+  public var description: Swift::String {
+    get
+  }
+  public static func == (a: MWDATMockDeviceTestClient::MockDeviceTestClientError, b: MWDATMockDeviceTestClient::MockDeviceTestClientError) -> Swift::Bool
+}
+public enum TestInputSource : Swift::String, Swift::Sendable, Swift::CaseIterable {
+  case captouch
+  case neuralBand
+  case captureButton
+  case actionButton
+  case neuralBandDrag
+  case unknown
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [MWDATMockDeviceTestClient::TestInputSource]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [MWDATMockDeviceTestClient::TestInputSource] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum TestNavDirection : Swift::String, Swift::Sendable, Swift::CaseIterable {
+  case up
+  case down
+  case left
+  case right
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [MWDATMockDeviceTestClient::TestNavDirection]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [MWDATMockDeviceTestClient::TestNavDirection] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum TestCapturePressType : Swift::String, Swift::Sendable, Swift::CaseIterable {
+  case shortPress
+  case hold
+  case doublePress
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [MWDATMockDeviceTestClient::TestCapturePressType]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [MWDATMockDeviceTestClient::TestCapturePressType] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum TestButtonType : Swift::String, Swift::Sendable, Swift::CaseIterable {
+  case action
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [MWDATMockDeviceTestClient::TestButtonType]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [MWDATMockDeviceTestClient::TestButtonType] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum TestDragAction : Swift::String, Swift::Sendable, Swift::CaseIterable {
+  case down
+  case move
+  case up
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [MWDATMockDeviceTestClient::TestDragAction]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [MWDATMockDeviceTestClient::TestDragAction] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum TestSpeechSource : Swift::String, Swift::Sendable, Swift::CaseIterable {
+  case injected
+  case liveDeviceAsr
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [MWDATMockDeviceTestClient::TestSpeechSource]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [MWDATMockDeviceTestClient::TestSpeechSource] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum TestCameraFacing : Swift::String, Swift::Sendable, Swift::CaseIterable {
+  case front
+  case back
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [MWDATMockDeviceTestClient::TestCameraFacing]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [MWDATMockDeviceTestClient::TestCameraFacing] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum TestPermission : Swift::String, Swift::Sendable, Swift::CaseIterable {
+  case camera
+  case microphone
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [MWDATMockDeviceTestClient::TestPermission]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [MWDATMockDeviceTestClient::TestPermission] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum TestPermissionStatus : Swift::String, Swift::Sendable, Swift::CaseIterable {
+  case granted
+  case denied
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [MWDATMockDeviceTestClient::TestPermissionStatus]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [MWDATMockDeviceTestClient::TestPermissionStatus] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum TestGlassesModel : Swift::String, Swift::Sendable, Swift::CaseIterable {
+  case rayBanMeta
+  case oakleyMetaHSTN
+  case oakleyMetaVanguard
+  case rayBanMetaOptics
+  case metaGlasses
+  case metaRayBanDisplay
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [MWDATMockDeviceTestClient::TestGlassesModel]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [MWDATMockDeviceTestClient::TestGlassesModel] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum TestChargingState : Swift::String, Swift::Sendable, Swift::CaseIterable {
+  case charging
+  case notCharging
+  case unknown
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [MWDATMockDeviceTestClient::TestChargingState]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [MWDATMockDeviceTestClient::TestChargingState] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum TestThermalLevel : Swift::String, Swift::Sendable, Swift::CaseIterable {
+  case none
+  case light
+  case moderate
+  case severe
+  case critical
+  case emergency
+  case unknown
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [MWDATMockDeviceTestClient::TestThermalLevel]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [MWDATMockDeviceTestClient::TestThermalLevel] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public struct MockDeviceTestGlasses : Swift::Sendable, Swift::Equatable {
+  public let deviceIdentifier: Swift::String
+  public static func == (lhs: MWDATMockDeviceTestClient::MockDeviceTestGlasses, rhs: MWDATMockDeviceTestClient::MockDeviceTestGlasses) -> Swift::Bool
+  public func powerOn() async throws
+  public func powerOff() async throws
+  public func don() async throws
+  public func doff() async throws
+  public func fold() async throws
+  public func unfold() async throws
+  public func setBatteryLevel(_ level: Swift::Int) async throws
+  public func setChargingState(_ state: MWDATMockDeviceTestClient::TestChargingState) async throws
+  public func setThermalLevel(_ level: MWDATMockDeviceTestClient::TestThermalLevel) async throws
+}
+extension MWDATMockDeviceTestClient::MockDeviceTestGlasses {
+  public var services: MWDATMockDeviceTestClient::MockDeviceTestGlassesServices {
+    get
+  }
+}
+public struct MockDeviceTestGlassesServices : Swift::Sendable {
+  public var camera: MWDATMockDeviceTestClient::MockDeviceTestCameraKit {
+    get
+  }
+  public var cameraCapture: MWDATMockDeviceTestClient::MockDeviceTestCameraCaptureKit {
+    get
+  }
+  public var captouch: MWDATMockDeviceTestClient::MockDeviceTestCaptouchKit {
+    get
+  }
+  public var display: MWDATMockDeviceTestClient::MockDeviceTestDisplayKit {
+    get
+  }
+  public func setDATAppUpdateRequirementEnabled(_ enabled: Swift::Bool) async throws
+  public func setFirmwareUpdateRequirementEnabled(_ enabled: Swift::Bool) async throws
+}
+public struct MockDeviceTestCameraKit : Swift::Sendable {
+  public func setCameraFeed(resourceName: Swift::String, ext: Swift::String) async throws
+  public func setCameraFeed(cameraFacing: MWDATMockDeviceTestClient::TestCameraFacing) async throws
+  public func setCapturedImage(resourceName: Swift::String, ext: Swift::String) async throws
+}
+public struct MockDeviceTestCameraCaptureKit : Swift::Sendable {
+  public func setCapturedPhoto(resourceName: Swift::String, ext: Swift::String) async throws
+  public func simulateCaptureFailure() async throws
+}
+public struct MockDeviceTestCaptouchKit : Swift::Sendable {
+  public func tap() async throws
+  public func tapAndHold() async throws
+}
+public struct MockDeviceTestDisplayKit : Swift::Sendable {
+  @discardableResult
+  public func sendClick(identifier: Swift::String) async throws -> Swift::Bool
+}
+extension MWDATMockDeviceTestClient::MockDeviceTestGlassesServices {
+  public var input: MWDATMockDeviceTestClient::MockDeviceTestInputKit {
+    get
+  }
+}
+public struct MockDeviceTestInputKit : Swift::Sendable {
+  public func navUp(source: MWDATMockDeviceTestClient::TestInputSource = .captouch) async throws
+  public func navDown(source: MWDATMockDeviceTestClient::TestInputSource = .captouch) async throws
+  public func navLeft(source: MWDATMockDeviceTestClient::TestInputSource = .captouch) async throws
+  public func navRight(source: MWDATMockDeviceTestClient::TestInputSource = .captouch) async throws
+  public func select(source: MWDATMockDeviceTestClient::TestInputSource = .captouch) async throws
+  public func back(source: MWDATMockDeviceTestClient::TestInputSource = .captouch) async throws
+  public func capture(pressType: MWDATMockDeviceTestClient::TestCapturePressType = .shortPress) async throws
+  public func button(type: MWDATMockDeviceTestClient::TestButtonType = .action) async throws
+  public func drag(action: MWDATMockDeviceTestClient::TestDragAction, x: Swift::Float, y: Swift::Float, dx: Swift::Float, dy: Swift::Float) async throws
+}
+public struct MockDeviceTestKit : Swift::Sendable {
+  public func enable(initiallyRegistered: Swift::Bool = true, initialPermissionsGranted: Swift::Bool = true) async throws
+  public func disable() async throws
+  public var isEnabled: Swift::Bool {
+    get async throws
+  }
+  @discardableResult
+  public func pairGlasses(model: MWDATMockDeviceTestClient::TestGlassesModel = .rayBanMeta) async throws -> MWDATMockDeviceTestClient::MockDeviceTestGlasses
+  public func unpairDevice(_ device: MWDATMockDeviceTestClient::MockDeviceTestGlasses) async throws
+  public var pairedDevices: [MWDATMockDeviceTestClient::MockDeviceTestGlasses] {
+    get async throws
+  }
+  public var permissions: MWDATMockDeviceTestClient::MockDeviceTestPermissions {
+    get
+  }
+}
+public struct MockDeviceTestPermissions : Swift::Sendable {
+  public func set(_ permission: MWDATMockDeviceTestClient::TestPermission, _ status: MWDATMockDeviceTestClient::TestPermissionStatus) async throws
+  public func setRequestResult(_ permission: MWDATMockDeviceTestClient::TestPermission, result: MWDATMockDeviceTestClient::TestPermissionStatus) async throws
+}
+extension MWDATMockDeviceTestClient::MockDeviceTestGlassesServices {
+  public var speech: MWDATMockDeviceTestClient::MockDeviceTestSpeechKit {
+    get
+  }
+  public var motion: MWDATMockDeviceTestClient::MockDeviceTestMotionKit {
+    get
+  }
+  public var voiceInvocation: MWDATMockDeviceTestClient::MockDeviceTestVoiceInvocationKit {
+    get
+  }
+}
+public struct MockDeviceTestSpeechKit : Swift::Sendable {
+  public var isListening: Swift::Bool {
+    get async throws
+  }
+  public var liveSourceDiagnostic: Swift::String? {
+    get async throws
+  }
+  public func setTranscriptionSource(_ source: MWDATMockDeviceTestClient::TestSpeechSource) async throws
+  public func simulateTranscription(text: Swift::String, isFinal: Swift::Bool = true, confidence: Swift::Float = 0.95) async throws
+  public func simulateError(errorCode: Swift::Int32, message: Swift::String) async throws
+  public func simulateCompletion() async throws
+  public func setLocale(_ locale: Swift::String) async throws
+}
+public struct MockDeviceTestMotionKit : Swift::Sendable {
+  public var isStreaming: Swift::Bool {
+    get async throws
+  }
+  public func setMotionFeed(resourceName: Swift::String, ext: Swift::String) async throws
+}
+public struct MockDeviceTestVoiceInvocationKit : Swift::Sendable {
+  public var hasConnectedApps: Swift::Bool {
+    get async throws
+  }
+  @discardableResult
+  public func simulateLaunchAppAction() async throws -> Swift::String?
+  @discardableResult
+  public func simulateIncompleteAction() async throws -> Swift::String?
+}
+extension MWDATMockDeviceTestClient::TestInputSource : Swift::Equatable {}
+extension MWDATMockDeviceTestClient::TestInputSource : Swift::Hashable {}
+extension MWDATMockDeviceTestClient::TestInputSource : Swift::RawRepresentable {}
+extension MWDATMockDeviceTestClient::TestNavDirection : Swift::Equatable {}
+extension MWDATMockDeviceTestClient::TestNavDirection : Swift::Hashable {}
+extension MWDATMockDeviceTestClient::TestNavDirection : Swift::RawRepresentable {}
+extension MWDATMockDeviceTestClient::TestCapturePressType : Swift::Equatable {}
+extension MWDATMockDeviceTestClient::TestCapturePressType : Swift::Hashable {}
+extension MWDATMockDeviceTestClient::TestCapturePressType : Swift::RawRepresentable {}
+extension MWDATMockDeviceTestClient::TestButtonType : Swift::Equatable {}
+extension MWDATMockDeviceTestClient::TestButtonType : Swift::Hashable {}
+extension MWDATMockDeviceTestClient::TestButtonType : Swift::RawRepresentable {}
+extension MWDATMockDeviceTestClient::TestDragAction : Swift::Equatable {}
+extension MWDATMockDeviceTestClient::TestDragAction : Swift::Hashable {}
+extension MWDATMockDeviceTestClient::TestDragAction : Swift::RawRepresentable {}
+extension MWDATMockDeviceTestClient::TestSpeechSource : Swift::Equatable {}
+extension MWDATMockDeviceTestClient::TestSpeechSource : Swift::Hashable {}
+extension MWDATMockDeviceTestClient::TestSpeechSource : Swift::RawRepresentable {}
+extension MWDATMockDeviceTestClient::TestCameraFacing : Swift::Equatable {}
+extension MWDATMockDeviceTestClient::TestCameraFacing : Swift::Hashable {}
+extension MWDATMockDeviceTestClient::TestCameraFacing : Swift::RawRepresentable {}
+extension MWDATMockDeviceTestClient::TestPermission : Swift::Equatable {}
+extension MWDATMockDeviceTestClient::TestPermission : Swift::Hashable {}
+extension MWDATMockDeviceTestClient::TestPermission : Swift::RawRepresentable {}
+extension MWDATMockDeviceTestClient::TestPermissionStatus : Swift::Equatable {}
+extension MWDATMockDeviceTestClient::TestPermissionStatus : Swift::Hashable {}
+extension MWDATMockDeviceTestClient::TestPermissionStatus : Swift::RawRepresentable {}
+extension MWDATMockDeviceTestClient::TestGlassesModel : Swift::Equatable {}
+extension MWDATMockDeviceTestClient::TestGlassesModel : Swift::Hashable {}
+extension MWDATMockDeviceTestClient::TestGlassesModel : Swift::RawRepresentable {}
+extension MWDATMockDeviceTestClient::TestChargingState : Swift::Equatable {}
+extension MWDATMockDeviceTestClient::TestChargingState : Swift::Hashable {}
+extension MWDATMockDeviceTestClient::TestChargingState : Swift::RawRepresentable {}
+extension MWDATMockDeviceTestClient::TestThermalLevel : Swift::Equatable {}
+extension MWDATMockDeviceTestClient::TestThermalLevel : Swift::Hashable {}
+extension MWDATMockDeviceTestClient::TestThermalLevel : Swift::RawRepresentable {}
