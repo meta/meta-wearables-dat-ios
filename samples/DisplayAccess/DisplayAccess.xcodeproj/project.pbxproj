@@ -406,7 +406,7 @@
 			repositoryURL = "https://github.com/meta/meta-wearables-dat-ios";
 			requirement = {
 				kind = exactVersion;
-				version = 1.1.0;
+				version = 1.1.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

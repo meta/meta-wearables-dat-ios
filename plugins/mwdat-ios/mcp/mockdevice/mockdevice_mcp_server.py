@@ -48,7 +48,7 @@ PROTOCOL_VERSION = "2025-06-18"
 SERVER_NAME = "mockdevice"
 # The DAT SDK release this server ships with: the plugin carrying it is that release's, and its
 # routes are the ones that SDK's test server serves.
-SERVER_VERSION = "1.1.0"
+SERVER_VERSION = "1.1.1"
 
 
 class _Session:

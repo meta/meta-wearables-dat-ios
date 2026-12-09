@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The public API is covered by semantic versioning guarantees, but features labeled experimental may change between minor releases. They can be built and tested against, though apps using them cannot be published yet.
 
+## [1.1.1] - 2026-12-08
+
+### Fixed
+
+- Fixed an issue that limited camera streams to 500 kbps even when the connection could support a higher video bitrate.
+
 ## [1.1.0] - 2026-11-20
 
 ### Added
