@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  OutingSonogram.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// A saved outing's sonogram, playing back — the live strip's other half, exactly as the

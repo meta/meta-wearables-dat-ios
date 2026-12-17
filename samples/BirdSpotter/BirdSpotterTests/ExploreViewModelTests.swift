@@ -6,14 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  ExploreViewModelTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Foundation
 import Testing
-@testable import birdspotter
 
 /// Explore's search and browse policy, against `PreviewCatalog.guide` rather than the
 /// shipped database.

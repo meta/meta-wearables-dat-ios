@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DisclosureRow.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// A row's own metrics.

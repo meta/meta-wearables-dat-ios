@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SearchField.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// The search field's own metrics. Not a token set: two values on one component, and a
@@ -67,7 +62,7 @@ struct SearchField: View {
             .foregroundStyle(theme.colors.textFaint)
         }
 
-        TextField("", text: Binding(get: { text }, set: onTextChange))
+        TextField("", text: Binding(get: { text }, set: { onTextChange($0) }))
           .font(theme.type.body)
           .foregroundStyle(theme.colors.textPrimary)
           .tint(theme.colors.verdigris)

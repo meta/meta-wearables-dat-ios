@@ -6,13 +6,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SplashMotionTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Testing
-@testable import birdspotter
 
 /// The splash's motion spec, pinned value by value.
 ///

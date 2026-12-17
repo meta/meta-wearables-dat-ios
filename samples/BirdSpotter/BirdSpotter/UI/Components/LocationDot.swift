@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  LocationDot.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// *We know where this is.* A small verdigris dot with a halo breathing out of it.

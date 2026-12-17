@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  MockDeviceSettingsStore.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Where the floating mock button was left on the screen, as fractions of the screen's

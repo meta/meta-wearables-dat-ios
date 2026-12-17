@@ -11,6 +11,8 @@
 		8FD96B7F2E6F0A9800F56AB1 /* CameraAccessApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD96B792E6F0A9800F56AB1 /* CameraAccessApp.swift */; };
 		8FD96B812E6F0A9800F56AB1 /* HomeScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD96B722E6F0A9800F56AB1 /* HomeScreenView.swift */; };
 		8FD96B872E6F0A9800F56AB1 /* CameraViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD96B6F2E6F0A9800F56AB1 /* CameraViewModel.swift */; };
+		A1F0AA022F9E000100C0FFEE /* WiFiAwarePairingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F0AA012F9E000100C0FFEE /* WiFiAwarePairingViewModel.swift */; };
+		A1F0AA042F9E000100C0FFEE /* WiFiAwarePairingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F0AA032F9E000100C0FFEE /* WiFiAwarePairingView.swift */; };
 		8FD96B8A2E6F0A9800F56AB1 /* CapturePreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD96B742E6F0A9800F56AB1 /* CapturePreviewView.swift */; };
 		8FD96B8D2E6F0A9800F56AB1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8FD96B772E6F0A9800F56AB1 /* Assets.xcassets */; };
 		8FD96B952E6F0F7D00F56AB1 /* MWDATCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8FD96B942E6F0F7D00F56AB1 /* MWDATCore */; };
@@ -35,6 +37,7 @@
 		D7A0000000000000000000A4 /* VideoRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A0000000000000000000A3 /* VideoRecorder.swift */; };
 		D7A0000000000000000000A6 /* VideoCaptureHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A0000000000000000000A5 /* VideoCaptureHandler.swift */; };
 		D7A0000000000000000000A8 /* VideoFrameDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A0000000000000000000A7 /* VideoFrameDecoder.swift */; };
+		D7A0000000000000000000C1 /* PresentationQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A0000000000000000000C0 /* PresentationQueue.swift */; };
 		D7A0000000000000000000AA /* AudioInputHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A0000000000000000000A9 /* AudioInputHandler.swift */; };
 		D7A0000000000000000000AC /* AudioCaptureHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A0000000000000000000AB /* AudioCaptureHandler.swift */; };
 		D7A0000000000000000000B2 /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A0000000000000000000B1 /* CameraView.swift */; };
@@ -75,6 +78,8 @@
 		8F8F00772E8ACB4500A4BDAF /* WearablesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearablesViewModel.swift; sourceTree = "<group>"; };
 		8FD96B6F2E6F0A9800F56AB1 /* CameraViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraViewModel.swift; sourceTree = "<group>"; };
 		8FD96B722E6F0A9800F56AB1 /* HomeScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeScreenView.swift; sourceTree = "<group>"; };
+		A1F0AA012F9E000100C0FFEE /* WiFiAwarePairingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WiFiAwarePairingViewModel.swift; sourceTree = "<group>"; };
+		A1F0AA032F9E000100C0FFEE /* WiFiAwarePairingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WiFiAwarePairingView.swift; sourceTree = "<group>"; };
 		8FD96B742E6F0A9800F56AB1 /* CapturePreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapturePreviewView.swift; sourceTree = "<group>"; };
 		8FD96B772E6F0A9800F56AB1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8FD96B782E6F0A9800F56AB1 /* CameraAccess.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CameraAccess.entitlements; sourceTree = "<group>"; };
@@ -100,6 +105,7 @@
 		D7A0000000000000000000A3 /* VideoRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoRecorder.swift; sourceTree = "<group>"; };
 		D7A0000000000000000000A5 /* VideoCaptureHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoCaptureHandler.swift; sourceTree = "<group>"; };
 		D7A0000000000000000000A7 /* VideoFrameDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoFrameDecoder.swift; sourceTree = "<group>"; };
+		D7A0000000000000000000C0 /* PresentationQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresentationQueue.swift; sourceTree = "<group>"; };
 		D7A0000000000000000000A9 /* AudioInputHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioInputHandler.swift; sourceTree = "<group>"; };
 		D7A0000000000000000000AB /* AudioCaptureHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCaptureHandler.swift; sourceTree = "<group>"; };
 		D7A0000000000000000000B1 /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
@@ -166,6 +172,7 @@
 				8FFD602B2E8433E20035E446 /* MockDeviceKit */,
 				8FD96B6F2E6F0A9800F56AB1 /* CameraViewModel.swift */,
 				8F8F00772E8ACB4500A4BDAF /* WearablesViewModel.swift */,
+				A1F0AA012F9E000100C0FFEE /* WiFiAwarePairingViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -177,6 +184,7 @@
 				D7A0000000000000000000A9 /* AudioInputHandler.swift */,
 				D7A0000000000000000000A5 /* VideoCaptureHandler.swift */,
 				D7A0000000000000000000A7 /* VideoFrameDecoder.swift */,
+				D7A0000000000000000000C0 /* PresentationQueue.swift */,
 				D7A0000000000000000000A3 /* VideoRecorder.swift */,
 			);
 			path = Media;
@@ -193,6 +201,7 @@
 				8FFD605F2E84A2F70035E446 /* MainAppView.swift */,
 				8FD96B742E6F0A9800F56AB1 /* CapturePreviewView.swift */,
 				8FFD60532E849D0D0035E446 /* RegistrationView.swift */,
+				A1F0AA032F9E000100C0FFEE /* WiFiAwarePairingView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -406,6 +415,8 @@
 				E6DA451E2E79A63100E3F688 /* CardView.swift in Sources */,
 				E6DA451F2E79A63100E3F688 /* MockDeviceKitView.swift in Sources */,
 				8FD96B872E6F0A9800F56AB1 /* CameraViewModel.swift in Sources */,
+				A1F0AA022F9E000100C0FFEE /* WiFiAwarePairingViewModel.swift in Sources */,
+				A1F0AA042F9E000100C0FFEE /* WiFiAwarePairingView.swift in Sources */,
 				8FFD60602E84A2F70035E446 /* MainAppView.swift in Sources */,
 				8FFD60612E84A2F70035E446 /* DebugMenuView.swift in Sources */,
 				8FD96B8A2E6F0A9800F56AB1 /* CapturePreviewView.swift in Sources */,
@@ -414,6 +425,7 @@
 				D7A0000000000000000000A4 /* VideoRecorder.swift in Sources */,
 				D7A0000000000000000000A6 /* VideoCaptureHandler.swift in Sources */,
 				D7A0000000000000000000A8 /* VideoFrameDecoder.swift in Sources */,
+				D7A0000000000000000000C1 /* PresentationQueue.swift in Sources */,
 				D7A0000000000000000000AA /* AudioInputHandler.swift in Sources */,
 				D7A0000000000000000000AC /* AudioCaptureHandler.swift in Sources */,
 				D7A0000000000000000000B2 /* CameraView.swift in Sources */,
@@ -777,7 +789,7 @@
 			repositoryURL = "https://github.com/meta/meta-wearables-dat-ios";
 			requirement = {
 				kind = exactVersion;
-				version = 1.1.1;
+				version = 1.2.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

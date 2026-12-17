@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  GlassesSpeechRepository.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Something the wearer said, as the glasses' own recogniser heard it.

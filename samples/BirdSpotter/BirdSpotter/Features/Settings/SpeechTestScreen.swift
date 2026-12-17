@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SpeechTestScreen.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// Test ASR — a session opened to hear the wearer and print what came back, and nothing else.

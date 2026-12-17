@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  FailoverAudioSource.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// One microphone stream over two real ones, so a session can change its ears without changing

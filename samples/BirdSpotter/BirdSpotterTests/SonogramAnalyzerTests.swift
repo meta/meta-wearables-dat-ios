@@ -6,14 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SonogramAnalyzerTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Foundation
 import Testing
-@testable import birdspotter
 
 /// The live sonogram's arithmetic: that a known tone lands in the bin it belongs to, that silence
 /// sits on the floor, and that columns come out at the rate the strip is drawn at.

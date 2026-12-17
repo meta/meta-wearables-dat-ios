@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SpeciesWithMedia.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// A species and everything bundled for it — what a species card renders.

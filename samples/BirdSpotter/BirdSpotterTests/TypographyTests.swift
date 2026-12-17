@@ -6,9 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+@testable import BirdSpotter
 import Testing
 import UIKit
-@testable import birdspotter
 
 /// A missing `UIAppFonts` entry or a wrong PostScript name fails *silently* — UIKit and
 /// SwiftUI just hand back the system font. These tests are the tripwire.

@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DatGlassesVoiceRepository.swift
-//  birdspotter
-//
-
 import Foundation
 import MWDATCore
 
@@ -191,26 +186,8 @@ nonisolated final class DatGlassesVoiceRepository: GlassesVoiceRepository, @unch
       // link is up, and a start asked in that window fails without the roster ever
       // saying anything more. So every device's link is watched too, and each change
       // asks again — the pattern the device snapshot already uses to keep itself live.
-      group.addTask { @MainActor [weak self] in
-        var deviceTokens: [any AnyListenerToken] = []
-        for await identifiers in Wearables.shared.devicesStream() {
-          for token in deviceTokens { await token.cancel() }
-          deviceTokens.removeAll()
-
-          self?.ensureListening()
-
-          let devices = identifiers.compactMap {
-            Wearables.shared.deviceForIdentifier($0)
-          }
-          for device in devices {
-            deviceTokens.append(
-              device.addLinkStateListener { [weak self] _ in
-                guard let self else { return }
-                Task { @MainActor in self.ensureListening() }
-              })
-          }
-        }
-        for token in deviceTokens { await token.cancel() }
+      group.addTask {
+        await self.followRoster()
         return false
       }
       // The drop that ends the lease. A healthy channel never yields here.
@@ -231,6 +208,28 @@ nonisolated final class DatGlassesVoiceRepository: GlassesVoiceRepository, @unch
     listeningOn = nil
     await tokens.cancelAll()
     return dropped
+  }
+
+  @MainActor private func followRoster() async {
+    var deviceTokens: [any AnyListenerToken] = []
+    for await identifiers in Wearables.shared.devicesStream() {
+      for token in deviceTokens { await token.cancel() }
+      deviceTokens.removeAll()
+
+      ensureListening()
+
+      let devices = identifiers.compactMap {
+        Wearables.shared.deviceForIdentifier($0)
+      }
+      for device in devices {
+        deviceTokens.append(
+          device.addLinkStateListener { [weak self] _ in
+            guard let self else { return }
+            Task { @MainActor in self.ensureListening() }
+          })
+      }
+    }
+    for token in deviceTokens { await token.cancel() }
   }
 
   /// Starts the channel on the preferred pair, or moves it there — asked on every roster

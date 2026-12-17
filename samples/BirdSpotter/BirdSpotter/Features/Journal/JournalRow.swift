@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  JournalRow.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// One line of the Journal: a thumbnail, what the outing earned, and when and where.

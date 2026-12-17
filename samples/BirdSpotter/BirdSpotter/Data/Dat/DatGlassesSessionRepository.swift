@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DatGlassesSessionRepository.swift
-//  birdspotter
-//
-
 import AVFoundation
 import Foundation
 import MWDATCamera
@@ -1677,7 +1672,7 @@ nonisolated final class DatGlassesSessionRepository: GlassesSessionRepository, @
 
     let patience = Task { [weak self] in
       guard let self else { return }
-      guard let identifier = lock.withLock({ activeDeviceIdentifier }),
+      guard let identifier = lock.withLock({ self.activeDeviceIdentifier }),
         let device = Wearables.shared.deviceForIdentifier(identifier),
         device.supportsDisplay()
       else {
@@ -1698,7 +1693,7 @@ nonisolated final class DatGlassesSessionRepository: GlassesSessionRepository, @
           try? await Task.sleep(for: sensorRevivalDelay)
           continue
         }
-        lock.withLock { activeDisplay = display }
+        lock.withLock { self.activeDisplay = display }
         // **The only thing that says whether the panel came up.** `start()` returns
         // nothing, so a display that never draws is otherwise indistinguishable from
         // one never asked to.

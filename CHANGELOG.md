@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The public API is covered by semantic versioning guarantees, but features labeled experimental may change between minor releases. They can be built and tested against, though apps using them cannot be published yet.
 
+## [1.2.0] - 2026-12-17
+
+### Added
+
+- [Experimental] **Wi-Fi Aware.** On iOS 26.5 and later, if your app declares Wi-Fi Aware in its `Info.plist` and entitlements, camera streams use Wi-Fi Aware, so users stay on their own Wi-Fi network instead of joining the glasses' SoftAP hotspot every time they start a stream. The first time your app streams with a pair of glasses, show the user `WiFiAwarePairingHandle.pairingCode` from `Wearables.shared.wiFiAwarePairingUpdates`, then call the handle's `confirm()` to pair, or `cancel()` to fall back to SoftAP, which also happens if your app calls neither within 60 seconds.
+- [API] `DeviceSessionError.deviceNotWorn`: A session that fails to start because the glasses are not being worn now reports this error instead of `DeviceSessionError.unexpectedError`. Ask the user to put the glasses on, then create and start a new session.
+- [API] `StreamError.localNetworkPermissionDenied`: A stream could not connect to the glasses over Wi-Fi because the app does not have Local Network permission. Before, this failure reported `StreamError.deviceNotConnected`.
+- [API] `MockCameraKit.setFrameDropProbability(_:)` and `setFrameJitter(maxDelayMs:)` simulate a lossy video link by dropping frames at random and delaying each frame by a random time, so you can test how your app handles a degraded stream.
+
+### Fixed
+
+- `Camera.photo` now asks for the same Wi-Fi connection as camera streaming when it starts, so iOS can show the same local network and Wi-Fi prompts. Before, photos could stay on Bluetooth LE, where a full-resolution photo took minutes to arrive.
+- `Stream` now reports `StreamError.videoStreamingError`, or `audioStreamingError` for an audio failure, and stops when the glasses end the stream because of a camera or audio failure, another app or the system taking the camera, a shutdown, unsupported firmware, a blocked camera LED, inactivity, a phone-side stream error or an unknown reason. Before, the stream paused and never resumed.
+- `AutoDeviceSelector` now follows glasses that are removed and added back with the same identifier, so it can start a new session with them. Before, it missed their connection and compatibility updates after they were added back.
+- `RegistrationRequest.continueRegistration()` now completes when the app is still registered, so users can register the app again from the Meta AI app. Before, it failed with `RegistrationRequestError.registrationFailed` unless the user unregistered the app first.
+- `MockDeviceKit`: `Stream.start()` now fails with an error on `Stream.errorPublisher` when the `MockCameraKit.setCameraFeed(fileURL:)` file has no readable H.265 frames, instead of reporting `.streaming` with no frames.
+
 ## [1.1.1] - 2026-12-08
 
 ### Fixed
@@ -18,8 +35,8 @@ The public API is covered by semantic versioning guarantees, but features labele
 ### Added
 
 - [API] `DeviceSession.pause()` and `DeviceSession.resume()`: Pause and resume an active session; observe the session state for the `started` → `paused` → `started` transitions. Calling `pause()` outside `started`, or `resume()` outside `paused`, is a no-op. Also available on `MWDATDeviceSession` from Objective-C.
-- [API] `DeviceSessionError.notRegistered`: Thrown by `Wearables.shared.createSession(deviceSelector:)` when the app is not registered with Meta AI. If you switch over `DeviceSessionError`, handle the new case.
-- [API] `RegistrationError.unauthorized`: Thrown by `Wearables.shared.startRegistration()`, without opening Meta AI, when the app is not authorized to register with Meta Wearables. If you switch over `RegistrationError`, handle the new case.
+- [API] `DeviceSessionError.notRegistered`: Thrown by `Wearables.shared.createSession(deviceSelector:)` when the app is not registered with Meta AI.
+- [API] `RegistrationError.unauthorized`: Thrown by `Wearables.shared.startRegistration()`, without opening Meta AI, when the app is not authorized to register with Meta Wearables.
 - [API] `RegistrationRequest.cancelRegistration(returnToMetaAI:)` lets apps decline Meta AI-initiated registration locally with `false`. The parameterless `cancelRegistration()` returns to Meta AI by default. User cancellation should return to Meta AI; setup failures should show a warning and open Meta AI only after an explicit user choice. Existing registration is preserved.
 - [API] `MockGlassesServices.setDATAppUpdateRequirementEnabled(_:)` and `setFirmwareUpdateRequirementEnabled(_:)` make simulated glasses require a glasses app or firmware update until turned off, so you can test your update prompts. The glasses app requirement takes effect from the next session start; set the firmware requirement before powering the glasses on.
 - [API] `MockDeviceTestClient.kit` drives the app's `MockDeviceKit` from the UI test process under the same names. `kit.pairGlasses(model:)` returns a `MockDeviceTestGlasses` with the `MockGlasses` controls. These calls are `async throws`, and a `MockDeviceTestClientError` carries the test server's reason when one fails.

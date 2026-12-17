@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  LocationProvider.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// A WGS84 point — latitude and longitude in degrees.

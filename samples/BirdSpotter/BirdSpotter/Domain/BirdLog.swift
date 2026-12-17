@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  BirdLog.swift
-//  birdspotter
-//
-
 import Foundation
 import os
 

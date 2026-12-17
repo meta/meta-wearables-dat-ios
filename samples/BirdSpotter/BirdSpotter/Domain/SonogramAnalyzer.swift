@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SonogramAnalyzer.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// How many samples go into one column. 512 at 16 kHz is **32 ms** — long enough to resolve a

@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  MonotonicSessionClock.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The clock a real session runs on: the platform's monotonic elapsed time.

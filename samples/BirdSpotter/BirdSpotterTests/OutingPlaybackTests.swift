@@ -6,13 +6,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  OutingPlaybackTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Testing
-@testable import birdspotter
 
 /// The edit decision list a saved outing plays back through: segment samples where a segment
 /// covers the playhead, zeros where none does, and an end that means it.

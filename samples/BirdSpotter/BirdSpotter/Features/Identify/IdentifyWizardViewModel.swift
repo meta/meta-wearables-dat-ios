@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  IdentifyWizardViewModel.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The wizard's stations, in walking order. The first three are questions ("1 of 3");

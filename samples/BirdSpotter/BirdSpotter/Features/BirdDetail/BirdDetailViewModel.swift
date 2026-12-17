@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  BirdDetailViewModel.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// What the bird detail screen renders.

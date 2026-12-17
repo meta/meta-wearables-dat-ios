@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DiagnosticsLogStore.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// One log file on disk, as the Diagnostics screen lists it.

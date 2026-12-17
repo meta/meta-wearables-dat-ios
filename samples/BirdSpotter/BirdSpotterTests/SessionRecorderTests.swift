@@ -6,13 +6,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SessionRecorderTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Testing
-@testable import birdspotter
 
 /// What a session keeps for Save: one segment per unbroken stretch, split where the
 /// microphone changed or genuinely stopped — and never for ordinary buffer jitter, because

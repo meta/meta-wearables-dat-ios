@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  OutingAudioPlayer.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Plays one saved outing's timeline — the transport the journal entry page's play button

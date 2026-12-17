@@ -6,20 +6,15 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DiagnosticsLogTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Foundation
 import Testing
-@testable import birdspotter
 
 /// The diagnostic log: the line format both ends of it agree on, the rolling files, and the
 /// floor that decides what is written at all.
 ///
 /// Scenario names are fixed by the testing-parity rule.
-@Suite("DiagnosticsLog")
+@Suite("DiagnosticsLog", .serialized)
 struct DiagnosticsLogTests {
 
   // MARK: - The line format

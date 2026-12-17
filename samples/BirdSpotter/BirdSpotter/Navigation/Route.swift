@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  Route.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// The three tabs of the shell.
@@ -103,6 +98,7 @@ extension Route {
   ///
   /// Every tab's stack registers this same switch, which is why a screen reachable from
   /// three tabs is still written once.
+  @MainActor
   @ViewBuilder
   func destination(container: AppContainer) -> some View {
     switch self {

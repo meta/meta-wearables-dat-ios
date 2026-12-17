@@ -6,13 +6,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  LiveWaveformTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Testing
-@testable import birdspotter
 
 /// The travelling waves the waveform reading is drawn from: how many there are, what makes them
 /// move, what makes them tall, and what they draw when there is nothing to draw.

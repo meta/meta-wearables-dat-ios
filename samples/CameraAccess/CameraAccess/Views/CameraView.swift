@@ -102,6 +102,12 @@ struct CameraView: View {
     } message: {
       Text("To preview your glasses camera, you'll be taken to the Meta AI app to grant access, then returned here.")
     }
+    .alert("Allow Local Network access", isPresented: $viewModel.showLocalNetworkPermissionAlert) {
+      Button("Open Settings") { viewModel.openSettings() }
+      Button("Cancel", role: .cancel) {}
+    } message: {
+      Text("To stream from your glasses, turn on Local Network for this app in Settings, then try again.")
+    }
     .navigationBarHidden(true)
   }
 

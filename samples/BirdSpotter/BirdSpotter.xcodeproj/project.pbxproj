@@ -25,21 +25,21 @@
 			containerPortal = 09340751300BAED100DE442B /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 09340758300BAED100DE442B;
-			remoteInfo = birdspotter;
+			remoteInfo = BirdSpotter;
 		};
 		09340771300BAED300DE442B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 09340751300BAED100DE442B /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 09340758300BAED100DE442B;
-			remoteInfo = birdspotter;
+			remoteInfo = BirdSpotter;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		09340759300BAED100DE442B /* birdspotter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = birdspotter.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		09340766300BAED300DE442B /* birdspotterTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = birdspotterTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		09340770300BAED300DE442B /* birdspotterUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = birdspotterUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		09340759300BAED100DE442B /* BirdSpotter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BirdSpotter.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		09340766300BAED300DE442B /* BirdSpotterTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BirdSpotterTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		09340770300BAED300DE442B /* BirdSpotterUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BirdSpotterUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5EED0001300BAED100DE442B /* SeedData */ = {isa = PBXFileReference; lastKnownFileType = folder; path = SeedData; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -49,12 +49,12 @@
 			path = BirdSpotter;
 			sourceTree = "<group>";
 		};
-		09340769300BAED300DE442B /* birdspotterTests */ = {
+		09340769300BAED300DE442B /* BirdSpotterTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = BirdSpotterTests;
 			sourceTree = "<group>";
 		};
-		09340773300BAED300DE442B /* birdspotterUITests */ = {
+		09340773300BAED300DE442B /* BirdSpotterUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = BirdSpotterUITests;
 			sourceTree = "<group>";
@@ -100,8 +100,8 @@
 			children = (
 				0934075B300BAED100DE442B /* BirdSpotter */,
 				5EED0001300BAED100DE442B /* SeedData */,
-				09340769300BAED300DE442B /* birdspotterTests */,
-				09340773300BAED300DE442B /* birdspotterUITests */,
+				09340769300BAED300DE442B /* BirdSpotterTests */,
+				09340773300BAED300DE442B /* BirdSpotterUITests */,
 				0934075A300BAED100DE442B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -109,9 +109,9 @@
 		0934075A300BAED100DE442B /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				09340759300BAED100DE442B /* birdspotter.app */,
-				09340766300BAED300DE442B /* birdspotterTests.xctest */,
-				09340770300BAED300DE442B /* birdspotterUITests.xctest */,
+				09340759300BAED100DE442B /* BirdSpotter.app */,
+				09340766300BAED300DE442B /* BirdSpotterTests.xctest */,
+				09340770300BAED300DE442B /* BirdSpotterUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -119,9 +119,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		09340758300BAED100DE442B /* birdspotter */ = {
+		09340758300BAED100DE442B /* BirdSpotter */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 0934077A300BAED300DE442B /* Build configuration list for PBXNativeTarget "birdspotter" */;
+			buildConfigurationList = 0934077A300BAED300DE442B /* Build configuration list for PBXNativeTarget "BirdSpotter" */;
 			buildPhases = (
 				09340755300BAED100DE442B /* Sources */,
 				09340756300BAED100DE442B /* Frameworks */,
@@ -134,7 +134,7 @@
 			fileSystemSynchronizedGroups = (
 				0934075B300BAED100DE442B /* BirdSpotter */,
 			);
-			name = birdspotter;
+			name = BirdSpotter;
 			packageProductDependencies = (
 				7A10000230C0000000DE442B /* GRDB */,
 				7A20000230C0000000DE442B /* MWDATCore */,
@@ -145,13 +145,13 @@
 				7A20000730C0000000DE442B /* MWDATSpeech */,
 				7A20000830C0000000DE442B /* MWDATMockDevice */,
 			);
-			productName = birdspotter;
-			productReference = 09340759300BAED100DE442B /* birdspotter.app */;
+			productName = BirdSpotter;
+			productReference = 09340759300BAED100DE442B /* BirdSpotter.app */;
 			productType = "com.apple.product-type.application";
 		};
-		09340765300BAED300DE442B /* birdspotterTests */ = {
+		09340765300BAED300DE442B /* BirdSpotterTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 0934077D300BAED300DE442B /* Build configuration list for PBXNativeTarget "birdspotterTests" */;
+			buildConfigurationList = 0934077D300BAED300DE442B /* Build configuration list for PBXNativeTarget "BirdSpotterTests" */;
 			buildPhases = (
 				09340762300BAED300DE442B /* Sources */,
 				09340763300BAED300DE442B /* Frameworks */,
@@ -163,19 +163,19 @@
 				09340768300BAED300DE442B /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				09340769300BAED300DE442B /* birdspotterTests */,
+				09340769300BAED300DE442B /* BirdSpotterTests */,
 			);
-			name = birdspotterTests;
+			name = BirdSpotterTests;
 			packageProductDependencies = (
 				7A10000430C0000000DE442B /* GRDB */,
 			);
-			productName = birdspotterTests;
-			productReference = 09340766300BAED300DE442B /* birdspotterTests.xctest */;
+			productName = BirdSpotterTests;
+			productReference = 09340766300BAED300DE442B /* BirdSpotterTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		0934076F300BAED300DE442B /* birdspotterUITests */ = {
+		0934076F300BAED300DE442B /* BirdSpotterUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 09340780300BAED300DE442B /* Build configuration list for PBXNativeTarget "birdspotterUITests" */;
+			buildConfigurationList = 09340780300BAED300DE442B /* Build configuration list for PBXNativeTarget "BirdSpotterUITests" */;
 			buildPhases = (
 				0934076C300BAED300DE442B /* Sources */,
 				0934076D300BAED300DE442B /* Frameworks */,
@@ -187,13 +187,13 @@
 				09340772300BAED300DE442B /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				09340773300BAED300DE442B /* birdspotterUITests */,
+				09340773300BAED300DE442B /* BirdSpotterUITests */,
 			);
-			name = birdspotterUITests;
+			name = BirdSpotterUITests;
 			packageProductDependencies = (
 			);
-			productName = birdspotterUITests;
-			productReference = 09340770300BAED300DE442B /* birdspotterUITests.xctest */;
+			productName = BirdSpotterUITests;
+			productReference = 09340770300BAED300DE442B /* BirdSpotterUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -219,7 +219,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 09340754300BAED100DE442B /* Build configuration list for PBXProject "birdspotter" */;
+			buildConfigurationList = 09340754300BAED100DE442B /* Build configuration list for PBXProject "BirdSpotter" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -237,9 +237,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				09340758300BAED100DE442B /* birdspotter */,
-				09340765300BAED300DE442B /* birdspotterTests */,
-				0934076F300BAED300DE442B /* birdspotterUITests */,
+				09340758300BAED100DE442B /* BirdSpotter */,
+				09340765300BAED300DE442B /* BirdSpotterTests */,
+				0934076F300BAED300DE442B /* BirdSpotterUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -296,12 +296,12 @@
 /* Begin PBXTargetDependency section */
 		09340768300BAED300DE442B /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 09340758300BAED100DE442B /* birdspotter */;
+			target = 09340758300BAED100DE442B /* BirdSpotter */;
 			targetProxy = 09340767300BAED300DE442B /* PBXContainerItemProxy */;
 		};
 		09340772300BAED300DE442B /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 09340758300BAED100DE442B /* birdspotter */;
+			target = 09340758300BAED100DE442B /* BirdSpotter */;
 			targetProxy = 09340771300BAED300DE442B /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -460,10 +460,9 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
@@ -500,10 +499,9 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
@@ -524,9 +522,9 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/birdspotter.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/birdspotter";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BirdSpotter.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BirdSpotter";
 			};
 			name = Debug;
 		};
@@ -546,9 +544,9 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/birdspotter.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/birdspotter";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BirdSpotter.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BirdSpotter";
 			};
 			name = Release;
 		};
@@ -566,9 +564,9 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = birdspotter;
+				TEST_TARGET_NAME = BirdSpotter;
 			};
 			name = Debug;
 		};
@@ -586,16 +584,16 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = birdspotter;
+				TEST_TARGET_NAME = BirdSpotter;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		09340754300BAED100DE442B /* Build configuration list for PBXProject "birdspotter" */ = {
+		09340754300BAED100DE442B /* Build configuration list for PBXProject "BirdSpotter" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				09340778300BAED300DE442B /* Debug */,
@@ -604,7 +602,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		0934077A300BAED300DE442B /* Build configuration list for PBXNativeTarget "birdspotter" */ = {
+		0934077A300BAED300DE442B /* Build configuration list for PBXNativeTarget "BirdSpotter" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				0934077B300BAED300DE442B /* Debug */,
@@ -613,7 +611,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		0934077D300BAED300DE442B /* Build configuration list for PBXNativeTarget "birdspotterTests" */ = {
+		0934077D300BAED300DE442B /* Build configuration list for PBXNativeTarget "BirdSpotterTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				0934077E300BAED300DE442B /* Debug */,
@@ -622,7 +620,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		09340780300BAED300DE442B /* Build configuration list for PBXNativeTarget "birdspotterUITests" */ = {
+		09340780300BAED300DE442B /* Build configuration list for PBXNativeTarget "BirdSpotterUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				09340781300BAED300DE442B /* Debug */,
@@ -647,7 +645,7 @@
 			repositoryURL = "https://github.com/meta/meta-wearables-dat-ios";
 			requirement = {
 				kind = exactVersion;
-				version = "1.1.1";
+				version = "1.2.0";
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

@@ -100,6 +100,9 @@ final class CameraViewModel {
   /// Meta AI app — surfaced only when permission isn't already granted.
   var showCameraPermissionRedirectConfirm: Bool = false
 
+  /// Drives the prompt to turn on Local Network access, which streaming over Wi-Fi needs.
+  var showLocalNetworkPermissionAlert: Bool = false
+
   // MARK: - Derived session state
 
   var isSessionStarting: Bool { sessionState == .starting }
@@ -170,6 +173,9 @@ final class CameraViewModel {
   // Decodes compressed hvc1 frames for on-screen preview. Not required for
   // recording — the passthrough writer handles compressed frames directly.
   @ObservationIgnored private let videoFrameDecoder = VideoFrameDecoder()
+  // Paces decoded preview frames to their capture timing so link jitter doesn't show as stutter.
+  // One per stream; nil while no stream is running.
+  @ObservationIgnored private var presentationQueue: PresentationQueue?
 
   @ObservationIgnored private var deviceMonitorTask: Task<Void, Never>?
   @ObservationIgnored private var appLifecycleTask: Task<Void, Never>?
@@ -434,6 +440,12 @@ final class CameraViewModel {
     timedOutRetrySessionID = nil
   }
 
+  func openSettings() {
+    if let url = URL(string: UIApplication.openSettingsURLString) {
+      UIApplication.shared.open(url)
+    }
+  }
+
   func dismissCapturePreview() {
     guard let preview = activePreview else { return }
     activePreview = nil
@@ -552,6 +564,10 @@ final class CameraViewModel {
   // MARK: - Stream observation
 
   private func setupStreamListeners(for stream: MWDATCamera.Stream) {
+    presentationQueue = PresentationQueue { [weak self] image in
+      self?.presentVideoFrame(image)
+    }
+
     stream.statePublisher.listen { [weak self] state in
       Task { @MainActor in self?.handleStreamStateChange(state) }
     }.store(in: streamTokenBag)
@@ -563,21 +579,15 @@ final class CameraViewModel {
       // keeps writing while the app is backgrounded.
       self.appendVideoFrame(frame)
 
+      let arrivedAtMs = PresentationQueue.nowMs()
+      let presentationTimeUs = frame.presentationTimeUs
       // Decode the compressed hvc1 frame for preview off the main actor.
       let previewImage = self.videoFrameDecoder.decode(frame.sampleBuffer)
 
       Task { @MainActor [weak self] in
         guard let self else { return }
-        // Keep the live surface stable while a capture preview is onscreen.
-        if UIApplication.shared.applicationState != .background,
-          activePreview == nil,
-          !isCapturingPhoto,
-          let image = previewImage
-        {
-          self.currentVideoFrame = image
-          if !self.hasReceivedFirstFrame {
-            self.hasReceivedFirstFrame = true
-          }
+        if let image = previewImage {
+          self.presentationQueue?.enqueue(image, presentationTimeUs: presentationTimeUs, arrivedAtMs: arrivedAtMs)
         }
         // Capture the actual recording start (first written frame) once, so the timer
         // anchors to the clip's start and matches its duration.
@@ -596,6 +606,19 @@ final class CameraViewModel {
     }.store(in: streamTokenBag)
   }
 
+  /// Shows a preview frame the presentation queue released at its slot.
+  private func presentVideoFrame(_ image: UIImage) {
+    // Keep the live surface stable while a capture preview is onscreen.
+    guard UIApplication.shared.applicationState != .background,
+      activePreview == nil,
+      !isCapturingPhoto
+    else { return }
+    currentVideoFrame = image
+    if !hasReceivedFirstFrame {
+      hasReceivedFirstFrame = true
+    }
+  }
+
   private func handleStreamStateChange(_ state: StreamState) {
     streamState = state
     if state == .stopped {
@@ -609,6 +632,8 @@ final class CameraViewModel {
   /// Single stream-teardown convergence point.
   private func clearStreamResources() {
     streamTokenBag.clear()
+    presentationQueue?.stop()
+    presentationQueue = nil
     // Detach the camera (idempotent) so a subsequent addCamera() can register a new one. On the
     // user-stop and session-end paths the camera is already stopped, so this is a no-op; it is
     // load-bearing only when the stream terminates on its own (a stream-level error while the
@@ -630,6 +655,10 @@ final class CameraViewModel {
     // Same bounded suppression window as `handleSessionError`: hide only the
     // expected teardown noise from an intentional background-driven stop.
     guard !isStoppingForBackground else { return }
+    if error == .localNetworkPermissionDenied {
+      showLocalNetworkPermissionAlert = true
+      return
+    }
     showError(error.localizedDescription)
   }
 

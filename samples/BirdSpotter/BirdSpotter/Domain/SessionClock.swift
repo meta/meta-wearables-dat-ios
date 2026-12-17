@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SessionClock.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// How often the strip is told that now has moved — thirty a second.

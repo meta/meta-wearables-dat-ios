@@ -6,14 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  IdentifyViewModelTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Foundation
 import Testing
-@testable import birdspotter
 
 /// The Identify tab's access gate: when the page is the permission wall and when it opens, and
 /// that the view model reads status fresh — including the change made in Settings and brought

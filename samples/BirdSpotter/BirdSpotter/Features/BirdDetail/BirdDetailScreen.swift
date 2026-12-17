@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  BirdDetailScreen.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// One species' page in the field guide — the plates, the name, and what the guide says.

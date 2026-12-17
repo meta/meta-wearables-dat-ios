@@ -6,14 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  JournalFlowTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Foundation
 import Testing
-@testable import birdspotter
 
 /// The Journal's end-to-end flows, through the real store: an outing reaches the Journal,
 /// opens with everything the detail screen reads, and deleting it takes the rows and files
@@ -148,11 +143,10 @@ struct JournalFlowTests {
 
   /// The current value of an observation — the first element the stream yields.
   private func firstValue<T>(_ stream: AsyncThrowingStream<T, Error>) async throws -> T {
-    var iterator = stream.makeAsyncIterator()
-    guard let value = try await iterator.next() else {
-      throw FlowTestFailure.streamFinishedWithoutValue
+    for try await value in stream {
+      return value
     }
-    return value
+    throw FlowTestFailure.streamFinishedWithoutValue
   }
 
   private func traitIndex(_ trait: WizardTrait?) -> Int {

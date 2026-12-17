@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  CaptureSourceKind.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Whose ears and eyes these are.

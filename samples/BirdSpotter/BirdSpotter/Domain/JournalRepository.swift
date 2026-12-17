@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  JournalRepository.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Failures callers are expected to handle.

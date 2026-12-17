@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  GlassesCameraRepository.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// How a captured photograph is encoded. JPEG is what the capability hands over — a capture
@@ -27,10 +22,10 @@ nonisolated enum PhotoFormat: Sendable {
 /// around. ``sessionDefault`` is what the live shutter asks for — see ``CaptureQuality``
 /// for the argument the pair of them settle.
 ///
-/// The four steps are 480p, 720p, 1080p and the sensor's own 4032×3024 — roughly twelve
-/// megapixels. The SDK exposes an opaque size rather than pixel dimensions, so the glasses
-/// decide what it means. Treat the numbers as the vendor's claim until a real crossing
-/// prints its own — which is exactly what the camera settings screen is for.
+/// The four steps are 640×480, 960×720, 1440×1080 and the sensor's own 4032×3024 —
+/// roughly twelve megapixels. The SDK exposes an opaque size rather than pixel dimensions,
+/// so the glasses decide what it means. Treat the numbers as the vendor's claim until a
+/// real crossing prints its own — which is exactly what the camera settings screen is for.
 nonisolated enum CaptureResolution: String, CaseIterable, Identifiable, Sendable {
   case small
   case medium
@@ -50,9 +45,9 @@ nonisolated enum CaptureResolution: String, CaseIterable, Identifiable, Sendable
   /// sensor is.
   var displayLabel: String {
     switch self {
-    case .small: "480p"
-    case .medium: "720p"
-    case .large: "1080p"
+    case .small: "640×480"
+    case .medium: "960×720"
+    case .large: "1440×1080"
     case .full: "Full · 12 MP"
     }
   }

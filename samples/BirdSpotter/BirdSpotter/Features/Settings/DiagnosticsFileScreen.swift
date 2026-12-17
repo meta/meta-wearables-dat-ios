@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DiagnosticsFileScreen.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// One recorded run, read back — the screen somebody opens after a demo went sideways.

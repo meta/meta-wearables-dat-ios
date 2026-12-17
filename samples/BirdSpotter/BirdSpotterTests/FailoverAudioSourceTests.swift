@@ -6,14 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  FailoverAudioSourceTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Foundation
 import Testing
-@testable import birdspotter
 
 /// One microphone stream over two real ones: the phone until the glasses are asked for, the
 /// glasses while they answer, and the phone again — opened once — the moment they give out.

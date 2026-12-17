@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SystemGazeProvider.swift
-//  birdspotter
-//
-
 import CoreMotion
 import Foundation
 
@@ -62,7 +57,7 @@ final class SystemGazeProvider: GazeProvider {
       queue.name = "birdspotter.SystemGazeProvider.deviceMotion"
       queue.maxConcurrentOperationCount = 1
 
-      motion.startDeviceMotionUpdates(to: queue) { update, _ in
+      motion.startDeviceMotionUpdates(to: queue) { @Sendable update, _ in
         guard let update else { return }
         continuation.yield(elevation(fromGravity: update.gravity) + phonePoseBias)
       }
@@ -70,7 +65,8 @@ final class SystemGazeProvider: GazeProvider {
       generation += 1
       let mine = generation
       continuation.onTermination = { [weak self] _ in
-        Task { @MainActor in self?.stop(ifStillOn: mine) }
+        guard let self else { return }
+        Task { @MainActor in self.stop(ifStillOn: mine) }
       }
     }
   }

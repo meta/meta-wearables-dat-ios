@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DemoDirectorViewModel.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Each ambient row's position on the session clock, in ms — the running total the editor

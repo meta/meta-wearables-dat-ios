@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  LocalBirdCatalogRepository.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The only implementation of ``BirdCatalogRepository``: `catalog.db`, and nothing else.

@@ -44,7 +44,7 @@ extension EnvironmentValues {
 }
 
 /// Applies the palette and type scale, and keeps them in step with light/dark.
-/// Wrap the root view once — see `birdspotterApp`.
+/// Wrap the root view once — see `BirdSpotterApp`.
 ///
 /// SwiftUI has no global typography system to hand a type scale to.
 /// What it has is the **font environment**, which cascades: `.font(...)` here becomes the
@@ -85,6 +85,7 @@ extension BirdSpotterTheme {
   ///
   /// Colors are `UIColor(dynamicProvider:)` so the bars follow light/dark on their own;
   /// the proxies are global state and shouldn't be rewritten on every render.
+  @MainActor
   static func configureChromeAppearance() {
     let tabLabel = UIFont(name: BirdSpotterFont.sansMedium, size: 10)
 
@@ -110,6 +111,7 @@ extension BirdSpotterTheme {
   }
 
   /// The app's bar: opaque paper with a hairline under it, and the name in Caslon.
+  @MainActor
   static func paperBarAppearance() -> UINavigationBarAppearance {
     let nav = UINavigationBarAppearance()
     nav.configureWithOpaqueBackground()

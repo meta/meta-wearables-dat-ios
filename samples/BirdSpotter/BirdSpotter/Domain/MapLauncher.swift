@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  MapLauncher.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Hands a sighting's location off to the phone's own maps app.

@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  BirdCardDialog.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// The identified bird's card, on the phone — the same card the glasses would have drawn, for

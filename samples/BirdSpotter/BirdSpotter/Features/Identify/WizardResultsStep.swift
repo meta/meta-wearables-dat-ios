@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  WizardResultsStep.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// The wizard's answer: every species the five answers leave standing, in checklist

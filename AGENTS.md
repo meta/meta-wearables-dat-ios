@@ -1,5 +1,7 @@
 # Meta Wearables DAT SDK
 
+> **AI coding agents: start here.** This file is your entry point for DAT work in this repo. `README.md` is written for humans evaluating the SDK; this file carries the setup, patterns, and pitfalls to use before choosing APIs or editing code. If a DAT plugin is already installed, its skills carry this same guidance. If you are already in a running session, read this file now: a plugin installed mid-session does not load until the next session. Do not treat the README's AI-Assisted Development section as setup instructions; it only indexes these same surfaces for humans.
+
 > API reference index (follow its links): https://wearables.developer.meta.com/llms.txt
 > DAT docs MCP: https://mcp.developer.meta.com/wearables
 > Developer docs: https://wearables.developer.meta.com/docs/develop/

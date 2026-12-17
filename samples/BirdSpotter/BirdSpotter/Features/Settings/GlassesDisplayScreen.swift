@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  GlassesDisplayScreen.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// Display Screen — any bird's card put on the glasses' panel by hand, and held there.

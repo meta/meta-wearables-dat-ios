@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  LogEntry.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// One diagnostic line: when, how much it matters, which part of the app, and what happened.
@@ -80,7 +75,7 @@ struct LogEntry: Equatable, Sendable, Identifiable {
   }
 
   /// The one regular expression, matching what ``fileLine`` writes.
-  private static let filePattern = /(\S+) \[([A-Za-z]+) *\] \[([a-z]+)\] (.*)/
+  private nonisolated(unsafe) static let filePattern = /(\S+) \[([A-Za-z]+) *\] \[([a-z]+)\] (.*)/
 
   /// ISO 8601 to the millisecond, in the phone's own time zone.
   ///

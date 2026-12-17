@@ -6,14 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SonogramBufferTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Foundation
 import Testing
-@testable import birdspotter
 
 /// The ring the session's strip is drawn from: what it remembers, what it has forgotten, and what
 /// a gap in the audio does to it.

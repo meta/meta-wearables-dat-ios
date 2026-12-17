@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  CatalogAssetStore.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Turns a catalog `SpeciesMedia.assetKey` into a file on this platform.

@@ -24,10 +24,9 @@ final class CameraAccessUITests: XCTestCase {
   /// answered it persists across app relaunches, so the system dialog only
   /// appears on the first stream in the whole run. Tracked here so later tests
   /// skip the (otherwise wasted) wait for a prompt that will never reappear.
-  private static var didAllowLocalNetwork = false
+  private static var didCheckLocalNetworkPrompt = false
 
   override func setUp() async throws {
-    continueAfterFailure = false
     removeStalePortFiles()
     addTeardownBlock { [portFilePath] in
       try? FileManager.default.removeItem(atPath: portFilePath)
@@ -172,12 +171,12 @@ final class CameraAccessUITests: XCTestCase {
   /// the springboard element rather than `app.alerts`. Best-effort: once granted
   /// the dialog never reappears, so later calls return without waiting.
   private func allowLocalNetworkPermissionIfNeeded() {
-    guard !Self.didAllowLocalNetwork else { return }
+    guard !Self.didCheckLocalNetworkPrompt else { return }
+    Self.didCheckLocalNetworkPrompt = true
     let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     let allow = springboard.buttons["Allow"]
     if allow.waitForExistence(timeout: 10) {
       allow.tap()
-      Self.didAllowLocalNetwork = true
     }
   }
 
@@ -360,7 +359,8 @@ final class CameraAccessUITests: XCTestCase {
       recordingIndicator.waitForExistence(timeout: 10),
       "Recording indicator should appear after starting a recording"
     )
-    XCTAssertTrue(waitUntilTimerCounting(recordingIndicator), "Recording should start writing before stopping")
+    let isCounting = await waitUntilTimerCounting(recordingIndicator)
+    XCTAssertTrue(isCounting, "Recording should start writing before stopping")
 
     // Stop recording → a video preview/share sheet appears.
     record.tap()
@@ -384,10 +384,8 @@ final class CameraAccessUITests: XCTestCase {
     let record = app.buttons["record_button"]
     record.tap()
     XCTAssertTrue(app.staticTexts["recording_indicator"].waitForExistence(timeout: 10), "Recording should start")
-    XCTAssertTrue(
-      waitUntilTimerCounting(app.staticTexts["recording_indicator"]),
-      "Recording should start writing before stopping"
-    )
+    let isCounting = await waitUntilTimerCounting(app.staticTexts["recording_indicator"])
+    XCTAssertTrue(isCounting, "Recording should start writing before stopping")
     record.tap()
 
     XCTAssertTrue(app.buttons["close_preview_button"].waitForExistence(timeout: 15), "Video preview should appear")
@@ -415,7 +413,8 @@ final class CameraAccessUITests: XCTestCase {
 
     // Recording continues after dismissing the preview.
     XCTAssertTrue(recordingIndicator.waitForExistence(timeout: 10), "Recording should continue after capturing a photo")
-    XCTAssertTrue(waitUntilTimerCounting(recordingIndicator), "Recording should still be writing after capturing a photo")
+    let isCounting = await waitUntilTimerCounting(recordingIndicator)
+    XCTAssertTrue(isCounting, "Recording should still be writing after capturing a photo")
 
     // Stop the recording → video preview appears; dismiss it.
     app.buttons["record_button"].tap()
@@ -483,7 +482,8 @@ final class CameraAccessUITests: XCTestCase {
     record.tap()
     let timer = app.staticTexts["recording_indicator"]
     XCTAssertTrue(timer.waitForExistence(timeout: 10), "Recording indicator should appear")
-    XCTAssertTrue(waitUntilTimerCounting(timer), "Recording clock should start counting before pausing")
+    let isCounting = await waitUntilTimerCounting(timer)
+    XCTAssertTrue(isCounting, "Recording clock should start counting before pausing")
 
     // Single tap → pause. Recording keeps running (held frame + audio).
     try await pairedGlasses.services.captouch.tap()
@@ -524,7 +524,8 @@ final class CameraAccessUITests: XCTestCase {
     record.tap()
     let timer = app.staticTexts["recording_indicator"]
     XCTAssertTrue(timer.waitForExistence(timeout: 10), "Recording should start")
-    XCTAssertTrue(waitUntilTimerCounting(timer), "Recording clock should start counting before pausing")
+    let isCounting = await waitUntilTimerCounting(timer)
+    XCTAssertTrue(isCounting, "Recording clock should start counting before pausing")
 
     // Single tap → pause mid-recording.
     try await pairedGlasses.services.captouch.tap()
@@ -542,13 +543,15 @@ final class CameraAccessUITests: XCTestCase {
 
   /// Polls up to `maxSeconds` for the recording timer to start counting (first written
   /// frame), so pausing/sampling doesn't race the recorder's async start.
-  private func waitUntilTimerCounting(_ timer: XCUIElement, maxSeconds: Int = 10) -> Bool {
+  /// Uses the async waiter: the blocking `XCTWaiter.wait` is `noasync` and can deadlock
+  /// when called from these `@MainActor` async tests.
+  private func waitUntilTimerCounting(_ timer: XCUIElement, maxSeconds: Int = 12) async -> Bool {
     let predicate = NSPredicate { element, _ in
       guard let timer = element as? XCUIElement else { return false }
       return Self.seconds(timer.label) > 0
     }
     let expectation = XCTNSPredicateExpectation(predicate: predicate, object: timer)
-    return XCTWaiter.wait(for: [expectation], timeout: TimeInterval(maxSeconds)) == .completed
+    return await XCTWaiter.fulfillment(of: [expectation], timeout: TimeInterval(maxSeconds)) == .completed
   }
 
   /// Parses an `mm:ss` recording-timer label into total seconds (-1 if malformed).

@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SettingsViewModel.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// What Settings knows about the glasses: where registration stands, so the screen offers
@@ -63,16 +58,20 @@ final class SettingsViewModel {
   /// the architecture contract: the screen's `.task` is the subscription's whole life.
   func observe() async {
     await withTaskGroup(of: Void.self) { group in
-      group.addTask { @MainActor [self] in
-        for await state in glassesSession.registrationStateStream() {
-          registrationState = state
-        }
-      }
-      group.addTask { @MainActor [self] in
-        for await isEnabled in mockDevice.isEnabledStream() {
-          isMockDeviceEnabled = isEnabled
-        }
-      }
+      group.addTask { await self.followRegistration() }
+      group.addTask { await self.followMockDevice() }
+    }
+  }
+
+  private func followRegistration() async {
+    for await state in glassesSession.registrationStateStream() {
+      registrationState = state
+    }
+  }
+
+  private func followMockDevice() async {
+    for await isEnabled in mockDevice.isEnabledStream() {
+      isMockDeviceEnabled = isEnabled
     }
   }
 

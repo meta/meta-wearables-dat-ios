@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SightingLocation.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// A point worth showing on a map: a ``Coordinate`` and the words that label its pin.

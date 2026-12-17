@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  GazeProvider.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The stratum an elevation is aimed at, named the way a birder would name it.

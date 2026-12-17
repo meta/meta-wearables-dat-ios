@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  IdentifyWizardScreen.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// The step-by-step wizard: three questions, then the birds that match.

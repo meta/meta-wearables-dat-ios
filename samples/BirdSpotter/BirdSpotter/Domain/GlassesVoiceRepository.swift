@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  GlassesVoiceRepository.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Something the wearer said to Meta AI that this app has a meaning for.

@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SystemLocationProvider.swift
-//  birdspotter
-//
-
 import CoreLocation
 import Foundation
 

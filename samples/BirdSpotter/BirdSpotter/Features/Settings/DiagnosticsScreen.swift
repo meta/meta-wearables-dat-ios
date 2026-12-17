@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DiagnosticsScreen.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// Settings → Diagnostics: how the log is set, and the runs it has recorded.

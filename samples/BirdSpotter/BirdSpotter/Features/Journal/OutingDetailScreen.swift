@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  OutingDetailScreen.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// One journal entry's page — the plate, the birds it confirmed, the recording a live outing

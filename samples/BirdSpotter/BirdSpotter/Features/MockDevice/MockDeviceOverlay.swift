@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  MockDeviceOverlay.swift
-//  birdspotter
-//
-
 import SwiftUI
 import UIKit
 

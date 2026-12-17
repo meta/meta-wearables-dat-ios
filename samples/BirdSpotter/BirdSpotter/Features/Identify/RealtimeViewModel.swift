@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  RealtimeViewModel.swift
-//  birdspotter
-//
-
 import Foundation
 import UIKit
 

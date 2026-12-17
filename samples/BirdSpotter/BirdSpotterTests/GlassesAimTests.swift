@@ -6,13 +6,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  GlassesAimTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Testing
-@testable import birdspotter
 
 /// Where a wearer is aiming, out of one motion sample.
 ///

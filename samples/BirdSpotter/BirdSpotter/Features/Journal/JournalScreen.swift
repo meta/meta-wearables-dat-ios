@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  JournalScreen.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// Journal tab — the field notes: every outing saved, searchable, newest first, under a

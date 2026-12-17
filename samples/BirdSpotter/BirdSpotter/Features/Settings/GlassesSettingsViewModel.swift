@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  GlassesSettingsViewModel.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// What the glasses settings screen reports: where registration stands, which glasses Meta

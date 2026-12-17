@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  CameraPreviewSource.swift
-//  birdspotter
-//
-
 import AVFoundation
 import CoreGraphics
 import Foundation

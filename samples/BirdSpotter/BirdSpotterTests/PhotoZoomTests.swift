@@ -6,14 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  PhotoZoomTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import CoreGraphics
 import Testing
-@testable import birdspotter
 
 /// The lightbox's arithmetic: what magnification is allowed, how far a magnified picture may be
 /// dragged, and what the two gestures agree about at the boundary between them.

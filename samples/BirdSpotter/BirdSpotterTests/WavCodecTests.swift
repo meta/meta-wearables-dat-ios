@@ -6,14 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  WavCodecTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Foundation
 import Testing
-@testable import birdspotter
 
 /// The journal's audio files, written and read by hand: what goes out must come back, and
 /// anything this app never writes must be refused rather than guessed at.

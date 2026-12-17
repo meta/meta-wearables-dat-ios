@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  GlassesMicrophoneSource.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The glasses' microphone as an ``AudioCaptureSource``.

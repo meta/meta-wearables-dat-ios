@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  AudioCaptureSource.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The one sample rate the app records at, whichever microphone it is holding.

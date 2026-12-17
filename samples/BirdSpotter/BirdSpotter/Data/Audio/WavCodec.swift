@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  WavCodec.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The journal's audio segments as files: 16-bit PCM mono WAV at ``captureSampleRate``,

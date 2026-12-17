@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  JournalEntry.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// A confirmed bird paired with its catalog entry.

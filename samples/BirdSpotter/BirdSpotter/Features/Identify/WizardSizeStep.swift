@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  WizardSizeStep.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// Station three: apparent size, on the same seven stops the catalog's

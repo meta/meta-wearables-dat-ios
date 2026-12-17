@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DemoDirector.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The demo implementation of the identification seam — a ``SessionDetector`` whose

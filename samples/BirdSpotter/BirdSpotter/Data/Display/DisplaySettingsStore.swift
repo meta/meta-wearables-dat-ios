@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DisplaySettingsStore.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The display screen's custom card, as the presenter last set it up: which bird, and the

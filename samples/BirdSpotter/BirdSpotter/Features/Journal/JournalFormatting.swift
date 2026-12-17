@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  JournalFormatting.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Turns an outing's stored facts into the strings the Journal prints.

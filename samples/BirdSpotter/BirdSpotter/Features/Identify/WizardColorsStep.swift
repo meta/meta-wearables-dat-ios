@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  WizardColorsStep.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// Station four: main colors, up to three. Every pick must be on the bird — the query's

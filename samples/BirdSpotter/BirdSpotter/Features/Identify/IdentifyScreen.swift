@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  IdentifyScreen.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// Identify — the two ways to put a name to a bird, once the app has the access they need.

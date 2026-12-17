@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  LiveWaveform.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The shape of *right now*: three travelling waves through one envelope, the way a phone has drawn

@@ -6,13 +6,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  JournalFormattingTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Testing
-@testable import birdspotter
 
 /// The pieces of ``JournalFormatting`` with real logic — the bearing bucketing, the duration
 /// arithmetic, the wizard-answer unfolding — and the per-cent rounding beside them. The date

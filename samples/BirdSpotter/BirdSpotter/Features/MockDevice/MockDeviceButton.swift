@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  MockDeviceButton.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// The floating way into the mock panel: the glasses glyph in a dark capsule, wearing a

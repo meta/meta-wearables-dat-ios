@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  CaptureScratchStore.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Somewhere to put a photograph that is only being looked at.

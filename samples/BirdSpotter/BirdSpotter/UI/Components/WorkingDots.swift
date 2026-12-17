@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  WorkingDots.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// *Working on it.* Three dots, brightening and fading one after the other.

@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  CardSurface.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// The card's own metrics. Not a token set: one value on one component, and a token set of

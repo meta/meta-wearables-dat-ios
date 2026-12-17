@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  StopControl.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// *This is recording, and this is how you stop it.* A vermilion square and the word, in a dark

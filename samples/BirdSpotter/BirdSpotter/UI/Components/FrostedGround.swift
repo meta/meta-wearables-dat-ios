@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  FrostedGround.swift
-//  birdspotter
-//
-
 import CoreGraphics
 import SwiftUI
 

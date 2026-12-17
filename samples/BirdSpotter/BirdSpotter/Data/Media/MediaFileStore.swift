@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  MediaFileStore.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The app's captured-media directory: bytes in, relative paths out.

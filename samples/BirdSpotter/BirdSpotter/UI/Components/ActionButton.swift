@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  ActionButton.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// How much weight an ``ActionButton`` carries. Not a palette — three ranks, and the caller

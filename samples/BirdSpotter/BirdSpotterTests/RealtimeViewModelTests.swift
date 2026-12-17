@@ -6,15 +6,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  RealtimeViewModelTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import CoreGraphics
 import Foundation
 import Testing
-@testable import birdspotter
 
 /// The real-time session's policy: what it calls its source, what it tells the user when the
 /// microphone will not open, how the clock reads, and how events land on the timeline in order.
@@ -519,7 +514,7 @@ struct RealtimeViewModelTests {
     let glasses = FakeReachableGlassesSession()
     glasses.accessAnswer = .granted
     glasses.sessionFailure = GlassesError.glassesUpdateRequired
-    let model = viewModel(audio: FakeAudioSource(), glassesSession: glasses)
+    let model = viewModel(audio: OpenCountingAudioSource(), glassesSession: glasses)
 
     model.startOnGlasses()
     let session = Task { await model.observeSession() }
@@ -984,9 +979,9 @@ struct RealtimeViewModelTests {
   }
 
   @Test func observeSession_followsTheCompass() async {
-    let model = viewModel(audio: FakeAudioSource(openFor: .milliseconds(30)), bearings: [110])
+    let model = viewModel(audio: OpenCountingAudioSource(), bearings: [110])
 
-    await model.observeSession()
+    await Self.runSession(of: model, until: model.uiState.heading != nil)
 
     #expect(model.uiState.heading == 110)
     #expect(model.uiState.headingPoint == "E")
@@ -1001,9 +996,9 @@ struct RealtimeViewModelTests {
   }
 
   @Test func observeSession_followsTheTilt() async {
-    let model = viewModel(audio: FakeAudioSource(openFor: .milliseconds(30)), elevations: [40])
+    let model = viewModel(audio: OpenCountingAudioSource(), elevations: [40])
 
-    await model.observeSession()
+    await Self.runSession(of: model, until: model.uiState.elevation != nil)
 
     #expect(model.uiState.elevation == 40)
     #expect(model.uiState.elevationBand == .canopy)
@@ -1069,12 +1064,12 @@ struct RealtimeViewModelTests {
     let clock = FakeSessionClock()
     clock.advance(by: 18.5)
     let model = viewModel(
-      audio: FakeAudioSource(openFor: .milliseconds(30)),
+      audio: OpenCountingAudioSource(),
       findings: [.bird(speciesId: "green-jay", commonName: "Green Jay", confidence: 0.91)],
       clock: clock
     )
 
-    await model.observeSession()
+    await Self.runSession(of: model, until: !model.uiState.session.events.isEmpty)
 
     #expect(model.uiState.session.events.map(\.at) == [18.5])
   }
@@ -1965,14 +1960,14 @@ struct RealtimeViewModelTests {
     let journal = FakeJournalRepository()
     let here = Coordinate(latitude: 39.142, longitude: -84.506)
     let model = viewModel(
-      audio: FakeAudioSource(openFor: .milliseconds(30)),
+      audio: OpenCountingAudioSource(),
       fix: here,
       findings: [.bird(speciesId: "american-robin", commonName: "American Robin", confidence: 0.87)],
       journal: journal,
       clock: clock
     )
 
-    await model.observeSession()
+    await Self.runSession(of: model, until: !model.uiState.session.events.isEmpty)
     clock.advance(by: 4)
     await model.deliverAnswer(Self.greenJayQuestion, sessionKey: model.uiState.session.startedAt)
     model.stopSession()
@@ -2081,14 +2076,14 @@ struct RealtimeViewModelTests {
     clock.advance(by: 8)
     let journal = FakeJournalRepository()
     let model = viewModel(
-      audio: FakeAudioSource(openFor: .milliseconds(30)),
+      audio: OpenCountingAudioSource(),
       fix: Coordinate(latitude: 39.142, longitude: -84.506),
       findings: [.bird(speciesId: "american-robin", commonName: "American Robin", confidence: 0.87)],
       journal: journal,
       clock: clock
     )
 
-    await model.observeSession()
+    await Self.runSession(of: model, until: !model.uiState.session.events.isEmpty)
     model.stopSession()
     model.toggleBirdKept(at: 8.0)
     await model.performSave()
@@ -2242,6 +2237,19 @@ struct RealtimeViewModelTests {
     while !condition(), ContinuousClock.now < deadline {
       try? await Task.sleep(for: .milliseconds(10))
     }
+  }
+
+  /// Runs a session until `condition` holds, then ends it. The microphone must stay open until
+  /// cancelled, as ``OpenCountingAudioSource`` does, so the session cannot end before its
+  /// observers have delivered.
+  private static func runSession(
+    of model: RealtimeViewModel,
+    until condition: @autoclosure () -> Bool
+  ) async {
+    let session = Task { await model.observeSession() }
+    await settle(until: condition())
+    session.cancel()
+    await session.value
   }
 
   /// One pixel, which is all a capture has to be for a timeline to hold it.

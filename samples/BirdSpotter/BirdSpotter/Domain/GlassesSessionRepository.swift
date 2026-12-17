@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  GlassesSessionRepository.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Where the app stands with Meta AI — the one fact Settings reads before offering

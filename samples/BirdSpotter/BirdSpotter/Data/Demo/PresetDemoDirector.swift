@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  PresetDemoDirector.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The ``DemoDirector`` the app ships: it reads the armed preset out of

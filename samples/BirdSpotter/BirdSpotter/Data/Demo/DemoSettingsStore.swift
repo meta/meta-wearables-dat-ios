@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DemoSettingsStore.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The Demo Director's saved state: the presets the operator has, and which one — if any —

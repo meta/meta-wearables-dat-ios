@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  OutingPlayback.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// One stretch of a saved outing's sound, decoded and placed: the samples, and the clock

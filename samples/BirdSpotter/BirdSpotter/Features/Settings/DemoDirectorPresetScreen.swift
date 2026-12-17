@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DemoDirectorPresetScreen.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// What a row's ``DemoResult`` reads as in a card's summary.

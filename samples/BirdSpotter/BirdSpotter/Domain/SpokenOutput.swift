@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SpokenOutput.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The app's own voice — one authored line, said where the wearer will hear it.

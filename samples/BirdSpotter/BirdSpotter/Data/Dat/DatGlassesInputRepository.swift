@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DatGlassesInputRepository.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The DAT-backed ``GlassesInputRepository``.

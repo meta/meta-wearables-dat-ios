@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  OutingWithChildren.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// An outing and everything that landed on it — what the Journal renders.

@@ -29,11 +29,9 @@ final class VideoFrameDecoder: Sendable {
   }
 
   private let state: OSAllocatedUnfairLock<State>
-  private let ciContext: CIContext
 
   init() {
     self.state = OSAllocatedUnfairLock(uncheckedState: State())
-    self.ciContext = CIContext()
   }
 
   /// Decodes an HEVC sample buffer into a `UIImage`. Creates the decompression session
@@ -158,12 +156,8 @@ final class VideoFrameDecoder: Sendable {
       return state.withLockUnchecked { $0.lastGoodImage }
     }
 
-    let cgImage = ciContext.createCGImage(
-      CIImage(cvPixelBuffer: pixelBuffer),
-      from: CGRect(
-        x: 0, y: 0,
-        width: CVPixelBufferGetWidth(pixelBuffer),
-        height: CVPixelBufferGetHeight(pixelBuffer)))
+    var cgImage: CGImage?
+    VTCreateCGImageFromCVPixelBuffer(pixelBuffer, options: nil, imageOut: &cgImage)
     guard let cgImage else {
       return state.withLockUnchecked { $0.lastGoodImage }
     }

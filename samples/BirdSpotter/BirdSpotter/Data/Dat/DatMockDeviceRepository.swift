@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DatMockDeviceRepository.swift
-//  birdspotter
-//
-
 import Foundation
 import MWDATCore
 import MWDATMockDevice

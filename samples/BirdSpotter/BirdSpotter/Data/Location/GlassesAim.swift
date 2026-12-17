@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  GlassesAim.swift
-//  birdspotter
-//
-
 import Foundation
 
 // MARK: - The body frame

@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  PhotoLightbox.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// Where a full-screen photograph gets its pixels: a picture the session is still holding, or

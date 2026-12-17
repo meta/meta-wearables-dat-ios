@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  HeadingProvider.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The eight-point compass name for a bearing in degrees clockwise from north.

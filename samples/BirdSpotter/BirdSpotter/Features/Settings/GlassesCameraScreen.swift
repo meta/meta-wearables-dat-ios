@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  GlassesCameraScreen.swift
-//  birdspotter
-//
-
 import ImageIO
 import SwiftUI
 

@@ -6,14 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  FocalPointAlignmentTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import CoreGraphics
 import Testing
-@testable import birdspotter
 
 /// The crop arithmetic behind every `CatalogPhoto`: a 400×600 portrait or an 800×300
 /// panorama landing in a 400×300 frame, the shapes fill scaling actually produces.

@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  Chip.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// Which ink a ``Chip`` is set in. Not a palette — three roles, and the caller picks by

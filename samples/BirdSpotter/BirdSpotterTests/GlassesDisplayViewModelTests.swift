@@ -6,14 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  GlassesDisplayViewModelTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Foundation
 import Testing
-@testable import birdspotter
 
 /// The display screen's two pieces of policy: **which birds a query offers to send**, and
 /// **when the custom card is ready to go up.**

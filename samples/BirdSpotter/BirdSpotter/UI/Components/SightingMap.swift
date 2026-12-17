@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SightingMap.swift
-//  birdspotter
-//
-
 // patternlint-disable-next-line maps-infra-no-third-party-map-sdks
 import MapKit
 import SwiftUI

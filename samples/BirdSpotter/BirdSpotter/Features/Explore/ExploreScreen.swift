@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  ExploreScreen.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// Explore — the field guide's front page.

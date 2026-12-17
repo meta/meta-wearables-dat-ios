@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SystemHeadingProvider.swift
-//  birdspotter
-//
-
 import CoreLocation
 import Foundation
 
@@ -66,7 +61,8 @@ final class SystemHeadingProvider: NSObject, HeadingProvider, CLLocationManagerD
       let mine = generation
       self.continuation = continuation
       continuation.onTermination = { [weak self] _ in
-        Task { @MainActor in self?.stop(ifStillOn: mine) }
+        guard let self else { return }
+        Task { @MainActor in self.stop(ifStillOn: mine) }
       }
       manager.startUpdatingHeading()
     }

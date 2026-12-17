@@ -6,13 +6,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SpokenOutputTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Testing
-@testable import birdspotter
 
 /// The sentence the app says about a bird it heard: which of the two openings a confidence earns,
 /// and the two-letter word in the middle that decides whether it sounds like English.

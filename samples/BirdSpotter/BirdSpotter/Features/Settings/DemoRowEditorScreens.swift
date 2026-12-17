@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DemoRowEditorScreens.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// Which kind of answer a result row lands. The editor picks the *kind* first, because the

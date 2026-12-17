@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SystemPermissionsController.swift
-//  birdspotter
-//
-
 import AVFoundation
 import CoreLocation
 import Foundation
@@ -86,11 +81,12 @@ private final class LocationAuthorizationRequest: NSObject, CLLocationManagerDel
   }
 
   nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+    let status = manager.authorizationStatus
     Task { @MainActor in
       // Setting the delegate fires this once with the pre-prompt status; wait for the
       // decision before resuming.
-      guard manager.authorizationStatus != .notDetermined else { return }
-      self.continuation?.resume(returning: manager.authorizationStatus.permissionStatus)
+      guard status != .notDetermined else { return }
+      self.continuation?.resume(returning: status.permissionStatus)
       self.continuation = nil
     }
   }

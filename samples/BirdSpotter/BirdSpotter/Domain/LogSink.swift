@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  LogSink.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Somewhere a diagnostic line ends up. Two ship: ``ConsoleLogSink`` and ``FileLogSink``.

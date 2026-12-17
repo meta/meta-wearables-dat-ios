@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SystemOutingAudioPlayer.swift
-//  birdspotter
-//
-
 import AVFoundation
 import Foundation
 
@@ -57,7 +52,8 @@ import Foundation
     try? AVAudioSession.sharedInstance().setActive(true)
 
     playhead.onPlayedOut = { [weak self] in
-      Task { @MainActor in self?.playedOut() }
+      guard let self else { return }
+      Task { @MainActor in self.playedOut() }
     }
     do {
       try engine.start()

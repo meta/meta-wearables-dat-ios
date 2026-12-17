@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  BirdCatalogRepository.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// What the identify wizard learned from its questions — everything the catalog can

@@ -6,14 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  VoiceDescriptionTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Foundation
 import Testing
-@testable import birdspotter
 
 /// How the vocalization card labels a recording from its sex and stage — the "who is singing"
 /// line the bird page shows in place of restating "Song"/"Call".

@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SessionDetector.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Whatever is deciding that a bird was heard, or that the watcher said something.

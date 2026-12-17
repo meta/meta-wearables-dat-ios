@@ -76,6 +76,15 @@ struct CameraAccessApp: App {
         } message: {
           Text(wearablesViewModel.errorMessage)
         }
+        // Present the WiFi Aware pairing code whenever the connection needs it. The stream drives
+        // both presentation and dismissal, so the sheet can't be swiped away mid-pairing.
+        .task {
+          await wearablesViewModel.observeWiFiAwarePairingUpdates()
+        }
+        .sheet(item: $wearablesViewModel.pendingWiFiAwarePairing) { pairing in
+          WiFiAwarePairingView(handle: pairing.handle)
+            .interactiveDismissDisabled()
+        }
         #if DEBUG
       .sheet(isPresented: $showDebugMenu) {
         MockDeviceKitView(viewModel: mockDeviceKitViewModel)

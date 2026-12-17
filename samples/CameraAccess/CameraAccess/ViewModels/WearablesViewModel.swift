@@ -30,12 +30,19 @@ final class WearablesViewModel {
   @ObservationIgnored private var registrationTask: Task<Void, Never>?
   @ObservationIgnored private var deviceStreamTask: Task<Void, Never>?
   @ObservationIgnored private var setupDeviceStreamTask: Task<Void, Never>?
+  @ObservationIgnored private let pairingViewModel: WiFiAwarePairingViewModel
   private let wearables: WearablesInterface
   private var deviceCompatibility: [DeviceIdentifier: Compatibility] = [:]
   private var compatibilityListenerTokens: [DeviceIdentifier: AnyListenerToken] = [:]
 
+  var pendingWiFiAwarePairing: PendingWiFiAwarePairing? {
+    get { pairingViewModel.pendingPairing }
+    set { pairingViewModel.pendingPairing = newValue }
+  }
+
   init(wearables: WearablesInterface) {
     self.wearables = wearables
+    self.pairingViewModel = WiFiAwarePairingViewModel(pairingUpdates: wearables.wiFiAwarePairingUpdates)
     self.devices = wearables.devices
     self.registrationState = wearables.registrationState
 
@@ -98,6 +105,10 @@ final class WearablesViewModel {
       }
       compatibilityListenerTokens[deviceId] = token
     }
+  }
+
+  func observeWiFiAwarePairingUpdates() async {
+    await pairingViewModel.observePairingUpdates()
   }
 
   func connectGlasses() {

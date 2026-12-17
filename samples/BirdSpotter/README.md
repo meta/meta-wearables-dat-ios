@@ -34,10 +34,10 @@ current availability.
 
 1. Open `BirdSpotter.xcodeproj` in Xcode.
 2. Allow Swift Package Manager to resolve the Wearables Device Access Toolkit and GRDB.
-3. Select the `birdspotter` target and choose your development team.
+3. Select the `BirdSpotter` target and choose your development team.
 4. If necessary, change `com.meta.pixelandtexel.birdspotter` to a bundle identifier registered
    to your team.
-5. Select the `birdspotter` scheme and run the app.
+5. Select the `BirdSpotter` scheme and run the app.
 
 The `birdspotter://` callback scheme does not need to change with the bundle identifier.
 
@@ -46,7 +46,7 @@ The `birdspotter://` callback scheme does not need to change with the bundle ide
 ```bash
 xcodebuild build \
   -project BirdSpotter.xcodeproj \
-  -scheme birdspotter \
+  -scheme BirdSpotter \
   -destination 'generic/platform=iOS Simulator' \
   CODE_SIGNING_ALLOWED=NO
 ```

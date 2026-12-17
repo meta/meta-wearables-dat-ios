@@ -6,14 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DemoDirectorTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Foundation
 import Testing
-@testable import birdspotter
 
 /// The Demo Director's policy: the shipped starter decodes (the wire-format parity check —
 /// every build decodes the *same file*), ambient calls land in order with
@@ -380,12 +375,10 @@ struct DemoDirectorTests {
   // MARK: - Fixtures
 
   private func shippedStarterJson() throws -> Data {
-    let sampleRoot = URL(fileURLWithPath: #filePath)
-      .deletingLastPathComponent()
-      .deletingLastPathComponent()
-    return try Data(
-      contentsOf: sampleRoot.appendingPathComponent("SeedData/presets/full-flow.json")
+    let url = try #require(
+      Bundle.main.url(forResource: "full-flow", withExtension: "json", subdirectory: "SeedData/presets")
     )
+    return try Data(contentsOf: url)
   }
 
   private func freshStore(shipped: DemoPreset? = nil) throws -> DemoSettingsStore {

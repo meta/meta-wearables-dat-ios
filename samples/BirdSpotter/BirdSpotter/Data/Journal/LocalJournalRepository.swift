@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  LocalJournalRepository.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The only implementation of ``JournalRepository``: `journal.db` for rows,

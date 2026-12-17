@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  NotesField.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// How tall the box stands before anything is typed in it, and how far it will grow — the
@@ -96,7 +91,7 @@ struct NotesField: View {
   /// into a box that cannot show it — the reason the two are branched rather than clamped
   /// to `1...1`.
   @ViewBuilder private var field: some View {
-    let binding = Binding(get: { text }, set: onTextChange)
+    let binding = Binding(get: { text }, set: { onTextChange($0) })
 
     if maxLines == 1 {
       TextField("", text: binding)

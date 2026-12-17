@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  PhotoZoom.swift
-//  birdspotter
-//
-
 import CoreGraphics
 
 /// How far a photograph is magnified, and how far it has been dragged under the magnification.

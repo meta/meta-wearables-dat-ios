@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SystemAudioClipPlayer.swift
-//  birdspotter
-//
-
 import AVFoundation
 import Foundation
 

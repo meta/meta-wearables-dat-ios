@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  FileLogSink.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Writes lines into the rolling ``DiagnosticsLogStore``, off whatever thread logged them.

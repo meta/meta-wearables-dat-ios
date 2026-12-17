@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DemoDirectorScreen.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// What a picker row says a preset holds, at a glance: `1 question · 1 photo · 1 call`.

@@ -6,14 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SonogramPaletteTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Foundation
 import Testing
-@testable import birdspotter
 
 /// The sonogram ramp: that it is magma, that it reaches both ends, and that it answers for every
 /// byte a magnitude can be.

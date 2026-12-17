@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  FailoverAim.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// One stream of readings over two real ones, so a session can change instruments without changing

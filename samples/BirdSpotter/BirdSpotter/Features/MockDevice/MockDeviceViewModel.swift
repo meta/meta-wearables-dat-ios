@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  MockDeviceViewModel.swift
-//  birdspotter
-//
-
 import Foundation
 import UIKit
 
@@ -87,29 +82,33 @@ final class MockDeviceViewModel {
   /// architecture contract: the caller's task is the subscription's whole life.
   func observe() async {
     await withTaskGroup(of: Void.self) { group in
-      group.addTask { @MainActor [self] in
-        for await isEnabled in mockDevice.isEnabledStream() {
-          uiState.isEnabled = isEnabled
-          #if targetEnvironment(simulator)
-          if isEnabled, uiState.displayServerPort == nil {
-            let port = await mockDevice.startDisplayServer()
-            uiState.displayServerPort = port
-            if port == nil {
-              uiState.notice = displayServerErrorMessage
-            }
-          } else if uiState.displayServerPort != nil {
-            await mockDevice.stopDisplayServer()
-            uiState.displayServerPort = nil
-          }
-          #endif
+      group.addTask { await self.followSwitch() }
+      group.addTask { await self.followDevices() }
+    }
+  }
+
+  private func followSwitch() async {
+    for await isEnabled in mockDevice.isEnabledStream() {
+      uiState.isEnabled = isEnabled
+      #if targetEnvironment(simulator)
+      if isEnabled, uiState.displayServerPort == nil {
+        let port = await mockDevice.startDisplayServer()
+        uiState.displayServerPort = port
+        if port == nil {
+          uiState.notice = displayServerErrorMessage
         }
+      } else if uiState.displayServerPort != nil {
+        await mockDevice.stopDisplayServer()
+        uiState.displayServerPort = nil
       }
-      group.addTask { @MainActor [self] in
-        for await devices in mockDevice.devicesStream() {
-          uiState.devices = devices
-          select(selectedDeviceId(after: devices, current: uiState.selectedDeviceId))
-        }
-      }
+      #endif
+    }
+  }
+
+  private func followDevices() async {
+    for await devices in mockDevice.devicesStream() {
+      uiState.devices = devices
+      select(selectedDeviceId(after: devices, current: uiState.selectedDeviceId))
     }
   }
 

@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  LogCategory.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Which part of the app a diagnostic line came from.

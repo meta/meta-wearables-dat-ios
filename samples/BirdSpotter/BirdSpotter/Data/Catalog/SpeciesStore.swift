@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SpeciesStore.swift
-//  birdspotter
-//
-
 import Foundation
 import GRDB
 
@@ -79,6 +74,7 @@ nonisolated struct SpeciesStore: Sendable {
     var bindings: [(any DatabaseValueConvertible)?] = [sizeClass, sizeClass, behavior.rawValue]
     bindings.append(contentsOf: colorValues.map { $0 as (any DatabaseValueConvertible)? })
     bindings.append(colorValues.count)
+    let arguments = StatementArguments(bindings)
     return try await reader.read { db in
       try Self.fetchWithMedia(
         db,
@@ -92,7 +88,7 @@ nonisolated struct SpeciesStore: Sendable {
                    AND color IN (\(databaseQuestionMarks(count: colorValues.count)))) = ?
           ORDER BY browseOrder ASC
           """,
-        arguments: StatementArguments(bindings)
+        arguments: arguments
       )
     }
   }

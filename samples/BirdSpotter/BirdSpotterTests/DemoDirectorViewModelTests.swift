@@ -6,14 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DemoDirectorViewModelTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Foundation
 import Testing
-@testable import birdspotter
 
 /// The Demo Director settings screens' policy: what plays is one dropdown-shaped decision,
 /// presets are seeded then freely edited, rows upsert by id, and "Reset to starter" is

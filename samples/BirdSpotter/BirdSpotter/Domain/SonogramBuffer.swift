@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SonogramBuffer.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Columns per second of session — ``captureSampleRate`` over ``sonogramHop``, which is 62.5.

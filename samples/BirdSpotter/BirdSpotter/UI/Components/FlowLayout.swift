@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  FlowLayout.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// Lays its subviews left to right, wrapping onto a new line when the next one will not

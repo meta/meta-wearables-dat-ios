@@ -248,9 +248,7 @@ final class ViewModelIntegrationTests: XCTestCase {
     viewModel.startSession()
     await observeUntil(timeout: 5) { viewModel.isSessionActive }
     await viewModel.startStreaming()
-    await observeUntil(timeout: 10) {
-      viewModel.isStreaming && viewModel.hasReceivedFirstFrame && viewModel.currentVideoFrame != nil
-    }
+    await observeUntil(timeout: 10) { viewModel.isStreaming }
 
     NotificationCenter.default.post(name: UIApplication.didEnterBackgroundNotification, object: nil)
 

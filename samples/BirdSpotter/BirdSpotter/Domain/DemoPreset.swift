@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DemoPreset.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// What any section of a demo preset lands — a tagged union on the wire, keyed by `kind`.

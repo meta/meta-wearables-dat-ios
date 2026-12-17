@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  GlassesMotionRepository.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Three components in the glasses' own axes. Whatever the sample measured, in whatever unit that

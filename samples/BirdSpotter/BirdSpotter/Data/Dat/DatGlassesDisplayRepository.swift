@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  DatGlassesDisplayRepository.swift
-//  birdspotter
-//
-
 import Foundation
 import ImageIO
 import MWDATDisplay

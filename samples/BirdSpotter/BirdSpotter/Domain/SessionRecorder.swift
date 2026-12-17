@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SessionRecorder.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// One unbroken stretch of recording: which microphone, where it starts on the session's

@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SessionReviewScreen.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// The confirmation — the second screen of the real-time flow, after the stop.

@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  CameraViewfinderView.swift
-//  birdspotter
-//
-
 import AVFoundation
 import SwiftUI
 import UIKit

@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  StripReading.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The two ways the session's strip can draw what the microphone is hearing.

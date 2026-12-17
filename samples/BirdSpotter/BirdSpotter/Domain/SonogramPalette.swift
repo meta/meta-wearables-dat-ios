@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SonogramPalette.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// One colour on the sonogram ramp, 0–255 per channel — a value, not a `Color`, because the strip

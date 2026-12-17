@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SpeciesGroup.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// One section of the field guide — a header and the birds under it.

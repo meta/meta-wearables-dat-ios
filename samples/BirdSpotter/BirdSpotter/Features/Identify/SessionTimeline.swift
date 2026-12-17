@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SessionTimeline.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// The session's timeline: what it heard, and everything that has landed on it.

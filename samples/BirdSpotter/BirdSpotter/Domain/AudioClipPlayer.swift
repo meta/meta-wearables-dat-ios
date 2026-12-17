@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  AudioClipPlayer.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// Plays one bundled catalog vocalization at a time — the surface the bird page's play

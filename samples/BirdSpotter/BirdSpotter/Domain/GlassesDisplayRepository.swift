@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  GlassesDisplayRepository.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The display on the glasses, reduced to the one thing a session asks of it: **the bird

@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  AppContainer.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// The composition root: every long-lived dependency, built once and handed down.
@@ -20,7 +15,7 @@ import Foundation
 /// init injection, so anything Meta puts in a side-by-side snippet has to be constructed
 /// the plain way rather than conjured by an annotation.
 ///
-/// Built once in `birdspotterApp` and passed into the view tree.
+/// Built once in `BirdSpotterApp` and passed into the view tree.
 @MainActor
 final class AppContainer {
 

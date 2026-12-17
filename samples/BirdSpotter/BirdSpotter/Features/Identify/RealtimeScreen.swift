@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  RealtimeScreen.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// Real-time identification — **a listening session**, presented full screen.

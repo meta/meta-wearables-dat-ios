@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SessionSettingsStore.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// What the real-time screen remembers between sessions.

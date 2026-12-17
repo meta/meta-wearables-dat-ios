@@ -6,14 +6,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  BirdCatalogRepositoryTests.swift
-//  birdspotterTests
-//
-
+@testable import BirdSpotter
 import Foundation
 import Testing
-@testable import birdspotter
 
 /// The catalog stack end to end, against the **real shipped `catalog.db`** rather than a
 /// fixture.

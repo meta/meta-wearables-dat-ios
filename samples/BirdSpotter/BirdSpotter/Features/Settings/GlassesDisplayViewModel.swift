@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  GlassesDisplayViewModel.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// What the display screen shows.

@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  PhoneCameraPreviewSource.swift
-//  birdspotter
-//
-
 import AVFoundation
 import CoreImage
 import Foundation
@@ -188,7 +183,7 @@ private nonisolated final class FrameCapture: NSObject, @unchecked Sendable,
       NotificationCenter.default.addObserver(
         self,
         selector: #selector(sessionFailed),
-        name: .AVCaptureSessionRuntimeError,
+        name: AVCaptureSession.runtimeErrorNotification,
         object: session
       )
       if !session.isRunning { session.startRunning() }

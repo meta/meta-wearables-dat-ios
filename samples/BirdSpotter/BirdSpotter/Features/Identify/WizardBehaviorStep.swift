@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  WizardBehaviorStep.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// Station five: what the bird was doing, one answer. The six contexts mirror

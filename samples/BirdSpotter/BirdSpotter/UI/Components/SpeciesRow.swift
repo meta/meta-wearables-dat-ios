@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SpeciesRow.swift
-//  birdspotter
-//
-
 import SwiftUI
 
 /// The browse list's own metric. Not a token set: one value on one component, and a token

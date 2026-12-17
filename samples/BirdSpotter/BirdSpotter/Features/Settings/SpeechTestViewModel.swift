@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  SpeechTestViewModel.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// What the ASR test screen shows.

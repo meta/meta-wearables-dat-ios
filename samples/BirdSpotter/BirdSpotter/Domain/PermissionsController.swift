@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  PermissionsController.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// A capability the app asks the OS for. Three of them gate the Identify tab: the phone

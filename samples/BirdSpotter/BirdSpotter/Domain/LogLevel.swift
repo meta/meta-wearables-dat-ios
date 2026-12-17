@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  LogLevel.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// How much a diagnostic line matters — the four every logging library has settled on.

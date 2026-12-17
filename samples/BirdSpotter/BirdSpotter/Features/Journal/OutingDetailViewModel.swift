@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  OutingDetailViewModel.swift
-//  birdspotter
-//
-
 import Foundation
 
 /// One moment of a saved outing's timeline, ready to render — the live log's row shapes,

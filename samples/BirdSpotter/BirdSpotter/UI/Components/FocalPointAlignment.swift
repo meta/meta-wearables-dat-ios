@@ -6,11 +6,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-//
-//  FocalPointAlignment.swift
-//  birdspotter
-//
-
 import CoreGraphics
 
 /// Places a fill-scaled image so its ``FocalPoint`` sits as close to the frame's center
