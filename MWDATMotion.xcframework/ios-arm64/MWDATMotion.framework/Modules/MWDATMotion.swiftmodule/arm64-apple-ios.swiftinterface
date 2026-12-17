@@ -1,0 +1,249 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+// swift-module-flags: -target arm64-apple-ios17.2 -enable-objc-interop -enable-library-evolution -language-mode 6 -Osize -module-name MWDATMotion -package-name MetaWearablesDAT
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+import Foundation
+import MWDATCore
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+import simd
+extension MWDATCore::DeviceSession {
+  final public func addMotion(configuration: MWDATMotion::MotionConfiguration = MotionConfiguration()) throws(MWDATCore::DeviceSessionError) -> MWDATMotion::Motion?
+  final public func removeMotion() throws(MWDATCore::DeviceSessionError)
+}
+@frozen public enum MotionSamplingRate : Swift::Sendable, Swift::Equatable {
+  case hz5
+  case hz10
+  case hz15
+  case hz24
+  case hz30
+  case hz60
+  public static func == (a: MWDATMotion::MotionSamplingRate, b: MWDATMotion::MotionSamplingRate) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct MotionConfiguration : Swift::Sendable, Swift::Equatable {
+  public let samplingRate: MWDATMotion::MotionSamplingRate
+  public init(samplingRate: MWDATMotion::MotionSamplingRate = .hz10)
+  public static func == (a: MWDATMotion::MotionConfiguration, b: MWDATMotion::MotionConfiguration) -> Swift::Bool
+}
+public enum MotionState : Swift::Sendable, Swift::Equatable, Swift::CustomStringConvertible {
+  case stopped
+  case starting
+  case started
+  case stopping
+  public var description: Swift::String {
+    get
+  }
+  public static func == (a: MWDATMotion::MotionState, b: MWDATMotion::MotionState) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public enum MotionError : MWDATCore::DatError, Swift::Equatable {
+  case sensorUnavailable
+  case capabilityClosed
+  case deviceDisconnected
+  public var description: Swift::String {
+    get
+  }
+  public var errorDescription: Swift::String? {
+    get
+  }
+  public static func == (a: MWDATMotion::MotionError, b: MWDATMotion::MotionError) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers final public class Motion : Swift::Sendable {
+  final public var statePublisher: any MWDATCore::Announcer<MWDATMotion::MotionState> {
+    get
+  }
+  final public var errorPublisher: any MWDATCore::Announcer<MWDATMotion::MotionError> {
+    get
+  }
+  final public let samples: _Concurrency::AsyncStream<MWDATMotion::MotionSample>
+  final public var state: MWDATMotion::MotionState {
+    get
+  }
+  final public let configuration: MWDATMotion::MotionConfiguration
+  final public func start()
+  final public func stop()
+  @objc deinit
+}
+public struct Vector3 : Swift::Sendable, Swift::Equatable {
+  public let x: Swift::Float
+  public let y: Swift::Float
+  public let z: Swift::Float
+  public init(x: Swift::Float, y: Swift::Float, z: Swift::Float)
+  public init(_ simd: Swift::SIMD3<Swift::Float>)
+  public var simd: Swift::SIMD3<Swift::Float> {
+    get
+  }
+  public static func == (a: MWDATMotion::Vector3, b: MWDATMotion::Vector3) -> Swift::Bool
+}
+public struct Quaternion : Swift::Sendable, Swift::Equatable {
+  public let x: Swift::Float
+  public let y: Swift::Float
+  public let z: Swift::Float
+  public let w: Swift::Float
+  public init(x: Swift::Float, y: Swift::Float, z: Swift::Float, w: Swift::Float)
+  public init(_ simd: simd::simd_quatf)
+  public var simd: simd::simd_quatf {
+    get
+  }
+  public static func == (a: MWDATMotion::Quaternion, b: MWDATMotion::Quaternion) -> Swift::Bool
+}
+@frozen public enum MotionSource : Swift::Sendable, Swift::Equatable {
+  case glasses
+  case neuralBand
+  case unknown
+  public static func == (a: MWDATMotion::MotionSource, b: MWDATMotion::MotionSource) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct MotionSample : Swift::Sendable, Swift::Equatable {
+  public let timestampNs: Swift::Int64
+  public let accelerometer: MWDATMotion::Vector3?
+  public let gyroscope: MWDATMotion::Vector3?
+  public let magnetometer: MWDATMotion::Vector3?
+  public let orientation: MWDATMotion::Quaternion?
+  public let source: MWDATMotion::MotionSource
+  public init(timestampNs: Swift::Int64, accelerometer: MWDATMotion::Vector3? = nil, gyroscope: MWDATMotion::Vector3? = nil, magnetometer: MWDATMotion::Vector3? = nil, orientation: MWDATMotion::Quaternion? = nil, source: MWDATMotion::MotionSource = .unknown)
+  public static func == (a: MWDATMotion::MotionSample, b: MWDATMotion::MotionSample) -> Swift::Bool
+}
+extension MWDATCore::ObjC_DeviceSession {
+  @objc(addMotionWithConfiguration:error:) final public func addMotion(configuration: MWDATMotion::ObjC_MotionConfiguration, error outError: Foundation::NSErrorPointer) -> MWDATMotion::ObjC_Motion?
+  @objc(removeMotionAndReturnError:) final public func removeMotionAndReturnError(_ outError: Foundation::NSErrorPointer) -> Swift::Bool
+}
+@_hasMissingDesignatedInitializers @objc(MWDATMotionListenerToken) final public class ObjC_MotionListenerToken : ObjectiveC::NSObject, Swift::Sendable {
+  @objc final public func cancel()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(MWDATMotion) final public class ObjC_Motion : ObjectiveC::NSObject, Swift::Sendable {
+  public typealias StateHandler = @Sendable @convention(block) (MWDATMotion::ObjC_MotionState) -> Swift::Void
+  public typealias SampleHandler = @Sendable @convention(block) (MWDATMotion::ObjC_MotionSample) -> Swift::Void
+  public typealias ErrorHandler = @Sendable @convention(block) (MWDATMotion::ObjC_MotionError) -> Swift::Void
+  @objc deinit
+  @objc final public var state: MWDATMotion::ObjC_MotionState {
+    @objc get
+  }
+  @objc final public var onStateChanged: MWDATMotion::ObjC_Motion.MWDATMotion::StateHandler? {
+    @objc get
+    @objc set
+  }
+  @objc final public var onSample: MWDATMotion::ObjC_Motion.MWDATMotion::SampleHandler? {
+    @objc get
+    @objc set
+  }
+  @objc final public var onError: MWDATMotion::ObjC_Motion.MWDATMotion::ErrorHandler? {
+    @objc get
+    @objc set
+  }
+  @objc final public func start()
+  @objc final public func stop()
+  @objc final public func addStateListener(_ listener: @escaping @Sendable (MWDATMotion::ObjC_MotionState) -> Swift::Void) -> MWDATMotion::ObjC_MotionListenerToken
+  @objc final public func addErrorListener(_ listener: @escaping @Sendable (MWDATMotion::ObjC_MotionError) -> Swift::Void) -> MWDATMotion::ObjC_MotionListenerToken
+}
+@objc(MWDATMotionState) @frozen public enum ObjC_MotionState : Swift::Int, Swift::Sendable {
+  case stopped
+  case starting
+  case started
+  case stopping
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@objc(MWDATMotionError) public enum ObjC_MotionError : Swift::Int, Swift::Sendable {
+  case sensorUnavailable
+  case capabilityClosed
+  case deviceDisconnected
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@objc(MWDATMotionSamplingRate) @frozen public enum ObjC_MotionSamplingRate : Swift::Int, Swift::Sendable {
+  case hz5
+  case hz10
+  case hz15
+  case hz24
+  case hz30
+  case hz60
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@objc(MWDATMotionSource) @frozen public enum ObjC_MotionSource : Swift::Int, Swift::Sendable {
+  case glasses
+  case neuralBand
+  case unknown
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@objc(MWDATMotionConfiguration) final public class ObjC_MotionConfiguration : ObjectiveC::NSObject, Swift::Sendable {
+  @objc final public let samplingRate: MWDATMotion::ObjC_MotionSamplingRate
+  @objc public init(samplingRate: MWDATMotion::ObjC_MotionSamplingRate = .hz10)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(MWDATMotionVector3) final public class ObjC_MotionVector3 : ObjectiveC::NSObject, Swift::Sendable {
+  @objc final public let x: Swift::Float
+  @objc final public let y: Swift::Float
+  @objc final public let z: Swift::Float
+  @objc public init(x: Swift::Float, y: Swift::Float, z: Swift::Float)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(MWDATMotionQuaternion) final public class ObjC_MotionQuaternion : ObjectiveC::NSObject, Swift::Sendable {
+  @objc final public let x: Swift::Float
+  @objc final public let y: Swift::Float
+  @objc final public let z: Swift::Float
+  @objc final public let w: Swift::Float
+  @objc public init(x: Swift::Float, y: Swift::Float, z: Swift::Float, w: Swift::Float)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(MWDATMotionSample) final public class ObjC_MotionSample : ObjectiveC::NSObject, Swift::Sendable {
+  @objc final public let timestampNs: Swift::Int64
+  @objc final public let accelerometer: MWDATMotion::ObjC_MotionVector3?
+  @objc final public let gyroscope: MWDATMotion::ObjC_MotionVector3?
+  @objc final public let magnetometer: MWDATMotion::ObjC_MotionVector3?
+  @objc final public let orientation: MWDATMotion::ObjC_MotionQuaternion?
+  @objc final public let source: MWDATMotion::ObjC_MotionSource
+  @objc deinit
+}
+extension MWDATMotion::MotionSamplingRate : Swift::Hashable {}
+extension MWDATMotion::MotionSamplingRate : Swift::BitwiseCopyable {}
+extension MWDATMotion::MotionState : Swift::Hashable {}
+extension MWDATMotion::MotionError : Swift::Hashable {}
+extension MWDATMotion::MotionSource : Swift::Hashable {}
+extension MWDATMotion::MotionSource : Swift::BitwiseCopyable {}
+extension MWDATMotion::ObjC_MotionState : Swift::Equatable {}
+extension MWDATMotion::ObjC_MotionState : Swift::Hashable {}
+extension MWDATMotion::ObjC_MotionState : Swift::RawRepresentable {}
+extension MWDATMotion::ObjC_MotionState : Swift::BitwiseCopyable {}
+extension MWDATMotion::ObjC_MotionError : Swift::Equatable {}
+extension MWDATMotion::ObjC_MotionError : Swift::Hashable {}
+extension MWDATMotion::ObjC_MotionError : Swift::RawRepresentable {}
+extension MWDATMotion::ObjC_MotionSamplingRate : Swift::Equatable {}
+extension MWDATMotion::ObjC_MotionSamplingRate : Swift::Hashable {}
+extension MWDATMotion::ObjC_MotionSamplingRate : Swift::RawRepresentable {}
+extension MWDATMotion::ObjC_MotionSamplingRate : Swift::BitwiseCopyable {}
+extension MWDATMotion::ObjC_MotionSource : Swift::Equatable {}
+extension MWDATMotion::ObjC_MotionSource : Swift::Hashable {}
+extension MWDATMotion::ObjC_MotionSource : Swift::RawRepresentable {}
+extension MWDATMotion::ObjC_MotionSource : Swift::BitwiseCopyable {}
